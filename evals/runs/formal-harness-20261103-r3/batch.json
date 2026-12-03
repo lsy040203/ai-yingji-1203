@@ -1,0 +1,557 @@
+{
+  "batch": "formal-harness-20261103-r3",
+  "mode": "formal",
+  "repeat": 1,
+  "case_timeout_s": 180.0,
+  "concurrency": 1,
+  "rate_limit_per_min": 10,
+  "transport": "HTTP POST http://127.0.0.1:18000/v1/agent/run",
+  "started_at": "2026-11-03T22:35:07.275+08:00",
+  "selected_cases": [
+    "多轮01",
+    "多轮02",
+    "多轮03",
+    "多轮04",
+    "多轮05",
+    "多轮06",
+    "多轮07",
+    "多轮08",
+    "多轮09",
+    "多轮10",
+    "数查01",
+    "数查02",
+    "数查03",
+    "数查04",
+    "数查05",
+    "数查06",
+    "数查07",
+    "数查08",
+    "数查09",
+    "数查10",
+    "数查11",
+    "数查12",
+    "数查13",
+    "数查14",
+    "数查15",
+    "数查16",
+    "数查17",
+    "数查18",
+    "数查19",
+    "数查20",
+    "数查21",
+    "数查22",
+    "数查23",
+    "数查24",
+    "数查25",
+    "数查26",
+    "数查27",
+    "数查28",
+    "数查29",
+    "数查30",
+    "数查31",
+    "数查32",
+    "数查33",
+    "数查34",
+    "数查35",
+    "数查36",
+    "数查37",
+    "数查38",
+    "数查39",
+    "数查40",
+    "法规01",
+    "法规02",
+    "法规03",
+    "法规04",
+    "法规05",
+    "法规06",
+    "法规07",
+    "法规08",
+    "法规09",
+    "法规10",
+    "法规11",
+    "法规12",
+    "法规13",
+    "法规14",
+    "法规15",
+    "法规16",
+    "法规17",
+    "法规18",
+    "法规19",
+    "法规20",
+    "法规21",
+    "法规22",
+    "法规23",
+    "法规24",
+    "法规25",
+    "组合01",
+    "组合02",
+    "组合03",
+    "组合04",
+    "组合05",
+    "组合06",
+    "组合07",
+    "组合08",
+    "组合09",
+    "组合10",
+    "组合11",
+    "组合12",
+    "组合13",
+    "组合14",
+    "组合15",
+    "路由01",
+    "路由02",
+    "路由03",
+    "路由04",
+    "路由05",
+    "路由06",
+    "路由07",
+    "路由08",
+    "路由09",
+    "路由10"
+  ],
+  "system_fingerprint": {
+    "sha256": "951d20676259ea55bd091a3559db04d4bf2c70348006decd00a6845b879f196a",
+    "detail": {
+      "models": {
+        "version": "models-1.0",
+        "routes": {
+          "agent": {
+            "models": [
+              "qwen-plus",
+              "qwen-flash"
+            ],
+            "timeout_s": 25.0,
+            "temperature": 0.0,
+            "provider": "dashscope",
+            "available": true
+          },
+          "intent": {
+            "models": [
+              "qwen-plus",
+              "qwen-flash"
+            ],
+            "timeout_s": 8.0,
+            "temperature": 0.0,
+            "provider": "dashscope",
+            "available": true
+          },
+          "routing": {
+            "models": [
+              "qwen-plus",
+              "qwen-flash"
+            ],
+            "timeout_s": 10.0,
+            "temperature": 0.0,
+            "provider": "dashscope",
+            "available": true
+          },
+          "sql_slots": {
+            "models": [
+              "qwen-plus",
+              "qwen-flash"
+            ],
+            "timeout_s": 10.0,
+            "temperature": 0.0,
+            "provider": "dashscope",
+            "available": true
+          },
+          "rag_answer": {
+            "models": [
+              "qwen-plus",
+              "qwen-flash"
+            ],
+            "timeout_s": 20.0,
+            "temperature": 0.1,
+            "provider": "dashscope",
+            "available": true
+          },
+          "compose": {
+            "models": [
+              "qwen-max",
+              "qwen-plus"
+            ],
+            "timeout_s": 20.0,
+            "temperature": 0.3,
+            "provider": "dashscope",
+            "available": true
+          }
+        }
+      },
+      "capabilities": [
+        {
+          "name": "sql_query_business_metrics_skill",
+          "kind": "skill",
+          "executor": "mysql"
+        },
+        {
+          "name": "qa_rag_mcp",
+          "kind": "internal",
+          "tool": "query_qa",
+          "transport": "internal"
+        }
+      ],
+      "references": {
+        "understanding-routing": {
+          "skill": "understanding-routing",
+          "version": "intent-2.2+routing-2.0",
+          "reference_hash": "160b196aa69ede92",
+          "components": {
+            "SKILL.md": "358c92bc5eaccc41",
+            "references/intent-catalog.md": "1a52ef64545ddd7f",
+            "references/intent-rules.yaml": "e26abba3262716b0",
+            "references/routing-rules.md": "17fba1855706a900",
+            "references/routing-rules.yaml": "5d4d98fcf5df227e",
+            "references/routing-skill.md": "686fc412cf57d337"
+          }
+        },
+        "metrics": {
+          "skill": "business-metrics",
+          "version": "metrics-3.0",
+          "reference_hash": "5447f10c2635b828",
+          "components": {
+            "SKILL.md": "d348dffaa21ed2a7",
+            "references/codes.yaml": "8a3b61cac9112901",
+            "references/metrics.yaml": "ea02152ce555538b",
+            "references/schema.md": "ed23b6c1237b9e18"
+          }
+        }
+      },
+      "budget": {
+        "max_loops": 8,
+        "max_seconds": 60.0
+      },
+      "rag": {
+        "version": "rag-2.0",
+        "collection": "regulations_service_20261101",
+        "vector_enabled": true,
+        "index_versions": {
+          "chunks": "56c623e6c6a784774adad1d3399ef729668c779bbddfe42f06dc2e6440808579",
+          "bm25_file": "763f8fed8f0ed02e05f723eed7c7084981b9eee0c4dfffd5aa086eb0a9b2f935",
+          "catalog": "fef72722aac67d11ea76e4b5de26ceb62693440302ea6ef53935df112bbb5de9",
+          "rag_config": "4fefb4a8813c9658c88c79dc3dca4b0dea99d8abc9d3374509ce2ef783411945",
+          "bm25_status": "verified",
+          "vector": "1ed354574470176e52712d30b1aee61b1f08bcdaa555badfb9102e2d8fe24d8d",
+          "manifest": "c21aa1b3d73de785e954d1cf707909419be118cce6407d51e8c086248beb7313",
+          "sources": {
+            "aqjg-40-2011": "72d2d2aeddf25f5054d36da2608b687bbb35ae391250c5804964dc7c200bb66f",
+            "db32t-3956-2020": "134c2b7899a9da3e5adf0cd2dea7721fa9e739002f219ac19bf3e4a93e9c2a07",
+            "jyjf-148-2021": "93193b3b5aee4d3a5906a431f0fe59f8c4286982b3e19aa51820665bd489f093",
+            "yyj-99-2021": "620489224369ec36033be22b8f1192fb9ac3e3611f622d26e3ce5d22080ce831",
+            "yyj-47-2021": "703eb58013af97d6efb00b2ea1ba30b13f71424184c9c189c36374ffe1ca595b",
+            "yyj-5-2022": "79a339171c9dbb861ecf86a1877e7692b938592886f6f73b3450ad104ddf6970",
+            "aqscf-2021": "c3f0c98269bf01963acc1b5f995f01232a7bc96c43e562107180f88f0df7a3e8",
+            "wxhxp-591-2013": "5ecdde93f2797881538b8d20639592c511542197b26f4efb91a759b0785df6f9",
+            "yj-78-2019-1": "c9bb635e680343ed6ac2fac7289e46c231906eb3af8c27b85580e795aadc1c74",
+            "yj-78-2019-2": "6bfca8fa1836172dce121c76d708bde151d285b4bf9fdc6227efcc994df7fb44"
+          },
+          "vector_matches": true
+        }
+      }
+    }
+  },
+  "system_status": {
+    "service": "ai-yingji-agent",
+    "models": {
+      "version": "models-1.0",
+      "routes": {
+        "agent": {
+          "models": [
+            "qwen-plus",
+            "qwen-flash"
+          ],
+          "timeout_s": 25.0,
+          "temperature": 0.0,
+          "provider": "dashscope",
+          "available": true
+        },
+        "intent": {
+          "models": [
+            "qwen-plus",
+            "qwen-flash"
+          ],
+          "timeout_s": 8.0,
+          "temperature": 0.0,
+          "provider": "dashscope",
+          "available": true
+        },
+        "routing": {
+          "models": [
+            "qwen-plus",
+            "qwen-flash"
+          ],
+          "timeout_s": 10.0,
+          "temperature": 0.0,
+          "provider": "dashscope",
+          "available": true
+        },
+        "sql_slots": {
+          "models": [
+            "qwen-plus",
+            "qwen-flash"
+          ],
+          "timeout_s": 10.0,
+          "temperature": 0.0,
+          "provider": "dashscope",
+          "available": true
+        },
+        "rag_answer": {
+          "models": [
+            "qwen-plus",
+            "qwen-flash"
+          ],
+          "timeout_s": 20.0,
+          "temperature": 0.1,
+          "provider": "dashscope",
+          "available": true
+        },
+        "compose": {
+          "models": [
+            "qwen-max",
+            "qwen-plus"
+          ],
+          "timeout_s": 20.0,
+          "temperature": 0.3,
+          "provider": "dashscope",
+          "available": true
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "name": "sql_query_business_metrics_skill",
+        "kind": "skill",
+        "executor": "mysql"
+      },
+      {
+        "name": "qa_rag_mcp",
+        "kind": "internal",
+        "tool": "query_qa",
+        "transport": "internal"
+      }
+    ],
+    "references": {
+      "understanding-routing": {
+        "skill": "understanding-routing",
+        "version": "intent-2.2+routing-2.0",
+        "reference_hash": "160b196aa69ede92",
+        "components": {
+          "SKILL.md": "358c92bc5eaccc41",
+          "references/intent-catalog.md": "1a52ef64545ddd7f",
+          "references/intent-rules.yaml": "e26abba3262716b0",
+          "references/routing-rules.md": "17fba1855706a900",
+          "references/routing-rules.yaml": "5d4d98fcf5df227e",
+          "references/routing-skill.md": "686fc412cf57d337"
+        }
+      },
+      "metrics": {
+        "skill": "business-metrics",
+        "version": "metrics-3.0",
+        "reference_hash": "5447f10c2635b828",
+        "components": {
+          "SKILL.md": "d348dffaa21ed2a7",
+          "references/codes.yaml": "8a3b61cac9112901",
+          "references/metrics.yaml": "ea02152ce555538b",
+          "references/schema.md": "ed23b6c1237b9e18"
+        }
+      }
+    },
+    "rag": {
+      "version": "rag-2.0",
+      "chunks": 601,
+      "milvus_uri": "http://127.0.0.1:19531",
+      "collection": "regulations_service_20261101",
+      "milvus_error": null,
+      "vector_enabled": true,
+      "vector_status": "unverified",
+      "rerank": {
+        "enabled": true,
+        "available": true,
+        "model": "gte-rerank-v2",
+        "style": "dashscope",
+        "top_n": 8,
+        "reason": null
+      },
+      "index_versions": {
+        "chunks": "56c623e6c6a784774adad1d3399ef729668c779bbddfe42f06dc2e6440808579",
+        "bm25_file": "763f8fed8f0ed02e05f723eed7c7084981b9eee0c4dfffd5aa086eb0a9b2f935",
+        "catalog": "fef72722aac67d11ea76e4b5de26ceb62693440302ea6ef53935df112bbb5de9",
+        "rag_config": "4fefb4a8813c9658c88c79dc3dca4b0dea99d8abc9d3374509ce2ef783411945",
+        "bm25_status": "verified",
+        "vector": "1ed354574470176e52712d30b1aee61b1f08bcdaa555badfb9102e2d8fe24d8d",
+        "manifest": "c21aa1b3d73de785e954d1cf707909419be118cce6407d51e8c086248beb7313",
+        "sources": {
+          "aqjg-40-2011": "72d2d2aeddf25f5054d36da2608b687bbb35ae391250c5804964dc7c200bb66f",
+          "db32t-3956-2020": "134c2b7899a9da3e5adf0cd2dea7721fa9e739002f219ac19bf3e4a93e9c2a07",
+          "jyjf-148-2021": "93193b3b5aee4d3a5906a431f0fe59f8c4286982b3e19aa51820665bd489f093",
+          "yyj-99-2021": "620489224369ec36033be22b8f1192fb9ac3e3611f622d26e3ce5d22080ce831",
+          "yyj-47-2021": "703eb58013af97d6efb00b2ea1ba30b13f71424184c9c189c36374ffe1ca595b",
+          "yyj-5-2022": "79a339171c9dbb861ecf86a1877e7692b938592886f6f73b3450ad104ddf6970",
+          "aqscf-2021": "c3f0c98269bf01963acc1b5f995f01232a7bc96c43e562107180f88f0df7a3e8",
+          "wxhxp-591-2013": "5ecdde93f2797881538b8d20639592c511542197b26f4efb91a759b0785df6f9",
+          "yj-78-2019-1": "c9bb635e680343ed6ac2fac7289e46c231906eb3af8c27b85580e795aadc1c74",
+          "yj-78-2019-2": "6bfca8fa1836172dce121c76d708bde151d285b4bf9fdc6227efcc994df7fb44"
+        },
+        "vector_matches": true
+      },
+      "business_terms": {
+        "count": 1015,
+        "sources": [
+          "metrics/references/metrics.yaml",
+          "metrics/references/codes.yaml",
+          "understanding-routing/references/intent-rules.yaml",
+          "understanding-routing/references/routing-rules.yaml"
+        ],
+        "missing": []
+      }
+    },
+    "budget": {
+      "max_loops": 8,
+      "max_seconds": 60.0
+    },
+    "tenant": {
+      "key_id": "ak_ZzkRrGwkcbAQZn6dvjfWZw",
+      "tenant_id": "yangzhou",
+      "role": "developer",
+      "permissions": [
+        "agent:run",
+        "agent:cancel",
+        "rag:search",
+        "agent:feedback",
+        "trace:read",
+        "rag:answer",
+        "trace:write",
+        "monitor:read",
+        "config:read",
+        "sql:query",
+        "agent:status"
+      ],
+      "county_scope": null,
+      "data_scope": {
+        "unrestricted": true,
+        "label": "不限"
+      }
+    }
+  },
+  "frozen_manifest": {
+    "version": "v1.0",
+    "dataset_sha256": "af46bbef63c37cd543f7e1207ba56c48837c586d5312371643645dda85af6612",
+    "built_at": "2026-11-02T17:16:24+08:00",
+    "freeze": {
+      "business_date": "2026-10-08",
+      "timezone": "Asia/Shanghai",
+      "account_scope": "全市（可信本地评测身份，不附加区县数据范围）",
+      "month_interval": "左闭右开",
+      "rules": [
+        "企业数量统计只计未删除企业（delete_status = 0），不擅自附加企业性质过滤。",
+        "作业、报警、隐患等业务记录按区县统计时，区县取自企业档案（不论企业档案删除标记）；找不到企业档案的记录区县为空，计入总数，不计入任何具名区县。",
+        "分组结果包含区县等维度为空的分组；空值统一记为 NULL。",
+        "隐患只计未删除记录（delete_status = 0）。超期报警处置状态：0 未处置、1 已处置。",
+        "“危化企业”= 企业性质为危化品生产、经营、使用、存储（100711–100714），不含化工类、医药类。",
+        "动火作业级别：特级=1、一级=2、二级=3；作业单位类型：1 内部单位、2 承包商/外包。",
+        "化学品与工艺“涉及企业数”按企业去重。",
+        "整数精确比较；本批次没有浮点结果，不设容差。",
+        "排序题按有序结果比较；排序键相同的行可以互换顺序；取前 N 条时，若第 N 条与之后的行排序键并列，允许并列行中的任意组合。",
+        "无序结果按规范化后的行多重集合比较；列表题按声明的关键列集合比较。"
+      ]
+    },
+    "corpus": {
+      "chunks_file": "chunks.jsonl",
+      "chunks_sha256": "56c623e6c6a784774adad1d3399ef729668c779bbddfe42f06dc2e6440808579",
+      "chunk_count": 601,
+      "evidence_chars": 600,
+      "recall_k": 5
+    },
+    "denominators": {
+      "cases": 100,
+      "turns": 110,
+      "sql_targets": 72,
+      "rag_targets": 43,
+      "routes": {
+        "simple_sql": 52,
+        "simple_rag": 36,
+        "complex": 15,
+        "clarify": 4,
+        "unsupported": 3
+      },
+      "by_category": {
+        "SQL单轮": {
+          "cases": 40,
+          "turns": 40,
+          "sql": 40,
+          "rag": 0
+        },
+        "RAG单轮": {
+          "cases": 25,
+          "turns": 25,
+          "sql": 0,
+          "rag": 25
+        },
+        "组合单轮": {
+          "cases": 15,
+          "turns": 15,
+          "sql": 20,
+          "rag": 10
+        },
+        "多轮对话": {
+          "cases": 10,
+          "turns": 20,
+          "sql": 12,
+          "rag": 8
+        },
+        "路由边界": {
+          "cases": 10,
+          "turns": 10,
+          "sql": 0,
+          "rag": 0
+        }
+      }
+    }
+  },
+  "business_snapshot": {
+    "企业档案": {
+      "n": "264",
+      "active": "163"
+    },
+    "特殊作业": {
+      "n": "153803",
+      "latest": "2026-10-08 16:03:00"
+    },
+    "超期报警": {
+      "n": "74630",
+      "unhandled": "73415",
+      "latest": "2026-10-08 23:00:01"
+    },
+    "隐患": {
+      "n": "16629",
+      "active": "16409",
+      "latest": "2026-10-08"
+    },
+    "危险化学品": {
+      "n": "696"
+    },
+    "高危工艺": {
+      "n": "46"
+    },
+    "装置": {
+      "n": "2012"
+    },
+    "仓库": {
+      "n": "348"
+    },
+    "安全承诺": {
+      "n": "325661",
+      "latest": "2026-10-08"
+    }
+  },
+  "client": {
+    "python": "3.12.0",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "host": "gxydeMacBook-Air.local",
+    "cache_state": "顺序执行；首题可能包含被测服务冷启动开销"
+  },
+  "warnings": [],
+  "resumes": [],
+  "ended_at": "2026-11-03T22:56:11.030+08:00",
+  "system_fingerprint_at_end": "951d20676259ea55bd091a3559db04d4bf2c70348006decd00a6845b879f196a",
+  "system_changed_during_batch": false
+}

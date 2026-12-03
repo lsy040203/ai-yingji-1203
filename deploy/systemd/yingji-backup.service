@@ -1,0 +1,15 @@
+# 每日备份（Linux systemd）。
+#
+# 内容：运维库 + data/milvus/yingji.db + config/ + skills/ + data/regulations/，
+# 打包到 backups/<YYYYmmdd-HHMMSS>/，只保留最近 14 份。
+# 手工跑一次：sudo systemctl start yingji-backup.service
+[Unit]
+Description=AI 应急问答 Agent 每日运维备份
+Documentation=file://__APP_ROOT__/deploy/README.md
+
+[Service]
+Type=oneshot
+User=__RUN_USER__
+WorkingDirectory=__APP_ROOT__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__APP_ROOT__/.venv/bin/python __APP_ROOT__/scripts/backup_ops.py --keep 14

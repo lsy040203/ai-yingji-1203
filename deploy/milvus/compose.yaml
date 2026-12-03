@@ -1,0 +1,82 @@
+name: yingji-architecture-milvus
+
+# Independent local service; existing Milvus instances and volumes are untouched.
+# Based on the official Milvus 3.0 standalone topology. Secrets: .env.milvus.
+services:
+  volume-init:
+    image: milvusdb/milvus:v3.0.3
+    user: "0:0"
+    network_mode: none
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["chown -R $$(id -u milvus):$$(id -g milvus) /var/lib/milvus"]
+    volumes:
+      - milvus-data:/var/lib/milvus
+    restart: "no"
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.25
+    platform: linux/amd64
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: "1000"
+      ETCD_QUOTA_BACKEND_BYTES: "4294967296"
+      ETCD_SNAPSHOT_COUNT: "50000"
+    command: ["etcd", "-advertise-client-urls=http://etcd:2379", "-listen-client-urls", "http://0.0.0.0:2379", "--data-dir", "/etcd"]
+    volumes:
+      - etcd-data:/etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    platform: linux/amd64
+    environment:
+      MINIO_ROOT_USER: ${YINGJI_MINIO_USER:?missing .env.milvus}
+      MINIO_ROOT_PASSWORD: ${YINGJI_MINIO_PASSWORD:?missing .env.milvus}
+    command: ["minio", "server", "/minio_data"]
+    volumes:
+      - minio-data:/minio_data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  standalone:
+    image: milvusdb/milvus:v3.0.3
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+      MINIO_REGION: us-east-1
+      MINIO_ACCESS_KEY_ID: ${YINGJI_MINIO_USER:?missing .env.milvus}
+      MINIO_SECRET_ACCESS_KEY: ${YINGJI_MINIO_PASSWORD:?missing .env.milvus}
+    volumes:
+      - milvus-data:/var/lib/milvus
+      - ./user.yaml:/milvus/configs/user.yaml:ro
+    ports:
+      - "127.0.0.1:19531:19530"
+      - "127.0.0.1:19091:9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 12
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
+      etcd:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  milvus-data:
+  etcd-data:
+  minio-data:

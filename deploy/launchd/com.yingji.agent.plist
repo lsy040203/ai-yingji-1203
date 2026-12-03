@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AI 应急问答 Agent —— 进程托管（macOS launchd）。
+
+  为什么用 launchd 而不是 nohup/screen：要求是"手动杀进程后 1 分钟内恢复"，
+  `KeepAlive=true` 让 launchd 在进程退出（含 kill -9）后自动拉起；`ThrottleInterval=10`
+  是两次拉起之间的最小间隔（默认就是 10 秒，写出来是为了让人看得出恢复时间的上限）。
+
+  安装（不要手工复制这个文件，用渲染脚本替换 __APP_ROOT__ / __LOG_DIR__）：
+      deploy/install.sh                 # 见 deploy/README.md
+
+  `PYTHONUNBUFFERED=1` 让日志即时落到 StandardOutPath，排查时不用等缓冲。
+  这里**故意不设** AI_YINGJI_OFFLINE：试运行要用真实模型，离线开关只给测试用
+  （config/models.yaml + .env 决定模型路由）。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yingji.agent</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__APP_ROOT__/.venv/bin/python</string>
+        <string>-m</string>
+        <string>app.cli</string>
+        <string>serve</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>8000</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__APP_ROOT__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/agent.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/agent.err.log</string>
+</dict>
+</plist>

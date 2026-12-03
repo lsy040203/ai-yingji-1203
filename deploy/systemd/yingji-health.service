@@ -1,0 +1,20 @@
+# 探活（`/health` 每分钟探活，失败通知负责人；Linux systemd）。
+#
+# Type=oneshot：跑一次 `scripts/check_health.py` 就退出，节奏由 yingji-health.timer 控制。
+# 脚本里同一轮会重试 3 次（间隔 2 秒），托管进程重启的几秒不会误报。
+# 告警渠道由 Environment 里的 ALERT_WEBHOOK_URL 决定（飞书群机器人）。
+[Unit]
+Description=AI 应急问答 Agent 探活（每分钟一次）
+Documentation=file://__APP_ROOT__/deploy/README.md
+After=yingji-agent.service
+
+[Service]
+Type=oneshot
+User=__RUN_USER__
+WorkingDirectory=__APP_ROOT__
+Environment=PYTHONUNBUFFERED=1
+# 需要飞书告警就填这里（或在 /etc/yingji/ops.env 里集中放）：
+# EnvironmentFile=-/etc/yingji/ops.env
+ExecStart=__APP_ROOT__/.venv/bin/python __APP_ROOT__/scripts/check_health.py --url http://127.0.0.1:8000
+# 探活失败时 exit 1 是预期结果：不要因此把 unit 标成 failed 影响后续定时
+SuccessExitStatus=0 1

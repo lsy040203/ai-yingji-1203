@@ -1,0 +1,14 @@
+# 每日 02:30 备份。
+# Persistent=true：机器当时关机/休眠错过了时间点，开机后补跑一次。
+# 安装：sudo systemctl enable --now yingji-backup.timer
+[Unit]
+Description=每天 02:30 跑一次 AI 应急问答 Agent 运维备份
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+AccuracySec=1min
+Unit=yingji-backup.service
+
+[Install]
+WantedBy=timers.target

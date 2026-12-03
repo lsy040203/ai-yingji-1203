@@ -1,0 +1,14 @@
+# 每天 03:10 清理过期数据。
+# Persistent=true：错过时间点在开机后补跑。
+# 安装：sudo systemctl enable --now yingji-purge.timer
+[Unit]
+Description=每天 03:10 跑一次 AI 应急问答 Agent 数据保留清理
+
+[Timer]
+OnCalendar=*-*-* 03:10:00
+Persistent=true
+AccuracySec=1min
+Unit=yingji-purge.service
+
+[Install]
+WantedBy=timers.target

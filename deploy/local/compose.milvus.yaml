@@ -1,0 +1,43 @@
+name: yingji-learning1103-vectors
+
+services:
+  volume-init:
+    image: milvusdb/milvus:v3.0.3
+    user: "0:0"
+    network_mode: none
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["chown -R $$(id -u milvus):$$(id -g milvus) /var/lib/milvus"]
+    volumes:
+      - milvus-data:/var/lib/milvus
+    restart: "no"
+  milvus:
+    image: milvusdb/milvus:v3.0.3
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+      DEPLOY_MODE: STANDALONE
+    volumes:
+      - milvus-data:/var/lib/milvus
+      - ./embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
+      - ../milvus/user.yaml:/milvus/configs/user.yaml:ro
+    ports:
+      - "127.0.0.1:19531:19530"
+      - "127.0.0.1:19091:9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 20
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  milvus-data:

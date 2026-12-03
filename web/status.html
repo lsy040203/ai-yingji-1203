@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>运维状态 · AI 应急问答 Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="status-page">
+    <header class="status-head">
+      <div><div class="eyebrow">READ-ONLY OPS</div><h1>运维状态</h1>
+        <p class="status-sub">试运行指标的只读视图。数据来自运维库的运行、反馈与审计记录，页面不做任何写操作。</p></div>
+      <div class="status-head-actions">
+        <input id="api-key" class="api-key-input" type="password" placeholder="API Key（key_id:key_secret）" autocomplete="off" spellcheck="false" />
+        <button id="key-btn" class="ghost-btn">保存 Key</button>
+        <select id="days" class="ghost-btn"><option value="1">最近 1 天</option><option value="7" selected>最近 7 天</option><option value="30">最近 30 天</option></select>
+        <button id="refresh-btn" class="trace-btn">刷新</button>
+      </div>
+    </header>
+    <div id="error" class="status-error hidden"></div>
+    <section class="status-cards" id="cards"></section>
+    <section class="status-block"><h2>按状态 / 意图</h2><div id="breakdown" class="status-breakdown">—</div></section>
+    <section class="status-block"><h2>环节健康</h2><div id="health" class="status-breakdown">—</div></section>
+    <section class="status-block"><h2>待处理的问题原文（Top 10）</h2><div id="top" class="status-top">—</div></section>
+    <p class="status-foot">指标口径见 <code>app/ops_report.py</code>；周报由 <code>scripts/trial_report.py</code> 生成。</p>
+  </div>
+  <script src="/telemetry.js"></script>
+  <script src="/status.js"></script>
+</body>
+</html>

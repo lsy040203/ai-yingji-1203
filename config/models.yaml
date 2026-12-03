@@ -1,0 +1,42 @@
+version: models-siliconflow-local-1.0
+providers:
+  siliconflow:
+    base_url_env: OPENAI_API_BASE
+    api_key_env: OPENAI_API_KEY
+routes:
+  agent:
+    provider: siliconflow
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    fallback: []
+    timeout_s: 40
+    temperature: 0
+  intent:
+    provider: siliconflow
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    fallback: []
+    timeout_s: 8
+    temperature: 0
+  routing:
+    provider: siliconflow
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    fallback: []
+    timeout_s: 10
+    temperature: 0
+  sql_slots:
+    provider: siliconflow
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    fallback: []
+    timeout_s: 10
+    temperature: 0
+  rag_answer:
+    provider: siliconflow
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    fallback: []
+    timeout_s: 20
+    temperature: 0.1
+  compose:
+    provider: siliconflow
+    model: Qwen/Qwen3-30B-A3B-Instruct-2507
+    fallback: []
+    timeout_s: 20
+    temperature: 0.3

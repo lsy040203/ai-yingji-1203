@@ -1,0 +1,300 @@
+# 码值字典（Business Metrics Skill 运行时加载）
+#
+# 每个码表：label 为中文名；values 为 码值 -> 中文含义；aliases 为额外的自然语言写法 -> 码值。
+# source 标注出处：doc = 数据库危化数据表结构.docx；standard = 国家标准；
+#                  data = 按真实库数据与字段相关性验证；inferred = 根据数据分布推断，必须经业务确认。
+# confirmed: false 的码表被指标使用时，答案里会自动带“口径待业务确认”提示。
+# status: 暂不使用 = 现有 15 个指标不引用该字段，业务确认后再启用。
+version: codes-1.1
+
+county:
+  label: 行政区划（县/市/区）
+  source: standard  # GB/T 2260 扬州市行政区划代码，对应企业表 addr_county
+  confirmed: true
+  values:
+    # 标签故意不写“扬州市（市本级）”：规则路径按 label.split("（")[0] 取候选词，写成“扬州市…”
+    # 会让任何含“扬州市”的问题被当成市本级过滤——而“扬州市有多少家企业”问的是全市
+    # （实测该码全库只有 2 家，会把 163 答成 2）。要查市本级需显式说“市本级”。
+    "321000": 市本级
+    "321002": 广陵区
+    "321003": 邗江区
+    "321012": 江都区
+    "321023": 宝应县
+    "321081": 仪征市
+    "321084": 高邮市
+  aliases:
+    广陵: "321002"
+    邗江: "321003"
+    江都: "321012"
+    宝应: "321023"
+    仪征: "321081"
+    高邮: "321084"
+
+work_type:
+  label: 特殊作业类型
+  source: doc  # v_work.type / v_work_warning.work_type
+  confirmed: true
+  values:
+    "1": 动火作业
+    "2": 受限空间作业
+    "3": 盲板抽堵作业
+    "4": 高处作业
+    "5": 吊装作业
+    "6": 临时用电作业
+    "7": 动土作业
+    "8": 断路作业
+  aliases:
+    动火: "1"
+    受限空间: "2"
+    有限空间: "2"
+    盲板: "3"
+    高处: "4"
+    登高: "4"
+    吊装: "5"
+    临时用电: "6"
+    临电: "6"
+    动土: "7"
+    断路: "8"
+
+work_status:
+  label: 作业当前状态
+  source: doc  # dqzt
+  confirmed: true
+  values:
+    "1": 作业前
+    "2": 作业中
+    "3": 作业后
+  aliases:
+    未开始: "1"
+    进行中: "2"
+    正在进行: "2"
+    正在作业: "2"
+    作业中: "2"
+    已完成: "3"
+    已结束: "3"
+
+work_level:
+  label: 作业级别
+  source: doc  # v_work.zyjb；动火作业 1特级 2一级 3二级，高处/吊装作业 1-4 对应一级至四级
+  confirmed: true
+  note: 级别含义依赖作业类型；动火作业的“特级”对应码值 1。
+  values:
+    "1": 特级（动火）/一级（高处、吊装）
+    "2": 一级（动火）/二级（高处、吊装）
+    "3": 二级（动火）/三级（高处、吊装）
+    "4": 四级（高处）
+  fire_labels:   # 作业类型为动火时的含义
+    "1": 特级
+    "2": 一级
+    "3": 二级
+  other_labels:  # 高处/吊装等作业的含义
+    "1": 一级
+    "2": 二级
+    "3": 三级
+    "4": 四级
+  fire_aliases:
+    特级: "1"
+    一级: "2"
+    二级: "3"
+  other_aliases:
+    一级: "1"
+    二级: "2"
+    三级: "3"
+    四级: "4"
+
+contractor:
+  label: 作业单位类型
+  source: doc  # zydwlx
+  confirmed: true
+  values:
+    "1": 内部单位
+    "2": 第三方/承包商
+  aliases:
+    内部: "1"
+    承包商: "2"
+    第三方: "2"
+    外包: "2"
+
+trouble_level:
+  label: 隐患等级
+  source: doc  # sys_trouble.trouble_level
+  confirmed: true
+  values:
+    "1": 一般隐患
+    "2": 重大隐患
+  aliases:
+    一般: "1"
+    重大: "2"
+
+trouble_type:
+  label: 隐患类型
+  source: doc  # sys_trouble.trouble_type；数据中另有 0（未分类）
+  confirmed: true
+  values:
+    "0": 未分类
+    "1": 安全
+    "2": 工艺
+    "3": 电气
+    "4": 仪表
+    "5": 消防
+    "6": 总图
+    "7": 设备
+    "8": 其他
+
+trouble_source:
+  label: 隐患来源
+  source: doc  # sys_trouble.trouble_source；数据中另有 0（未填写）
+  confirmed: true
+  values:
+    "0": 未填写
+    "1": 日常排查
+    "2": 综合性排查
+    "3": 专业性排查
+    "4": 季节性排查
+    "5": 重点时段及节假日前排查
+    "6": 事故类比排查
+    "7": 复产复工前排查
+    "8": 外聘专家诊断式排查
+    "9": 管控措施失效
+    "10": 其他
+
+dispose_status:
+  label: 隐患整改状态
+  source: inferred  # 文档未给出码值含义
+  confirmed: false  # 等业务答复；此前答案一律带“口径待业务确认”
+  note: >-
+    2026-10-08 真实库核对：sys_trouble 共 10,361 行，dispose_status=5 占 98.76%（10,233 行），
+    2 占 1.14%（118），4 占 0.06%（6），1 占 0.03%（3），6 占 0.01%（1）。
+    该表没有 dispose_time / dispose_user 之类的字段，无法像 handle_status 那样用字段相关性定论，
+    因此 5 的含义仍是推断。“未整改”口径暂定为 dispose_status <> 5。
+  values:
+    "1": 待业务确认
+    "2": 待业务确认（推断为整改中）
+    "4": 待业务确认
+    "5": 已整改闭环（推断，待业务确认）
+    "6": 待业务确认
+
+warning_handled:
+  label: 超期报警处置状态
+  source: data  # v_work_warning.handle_status；按字段相关性验证
+  confirmed: true
+  note: >-
+    2026-10-08 真实库核对：handle_status=0 的 37,180 行中 handle_user / handle_time / reason
+    全部为空；handle_status=1 的 475 行三者全部非空（对应率 100%），因此 0=未处置、1=已处置
+    由数据结构确定。业务若另有口径，改这里即可。
+  values:
+    "0": 未处置
+    "1": 已处置
+
+promise_risk_grade:
+  label: 承诺风险级别
+  source: doc  # enterprise_promise.risk_grade
+  confirmed: true
+  values:
+    "0": 未填报
+    "1": 重大风险
+    "2": 较大风险
+    "3": 一般风险
+    "4": 低风险
+  aliases:
+    重大: "1"
+    较大: "2"
+    一般: "3"
+    低: "4"
+
+promise_status:
+  label: 承诺状态
+  source: doc  # enterprise_promise.status
+  confirmed: true
+  values:
+    "0": 待承诺
+    "1": 已承诺
+    "2": 同步省平台成功
+    "3": 同步省平台失败
+
+enterprise_nature:
+  label: 企业性质
+  source: doc  # base_t_enterprise_draft.enterprise_nature_code
+  confirmed: true
+  values:
+    "100711": 危化品生产
+    "100712": 危化品经营
+    "100713": 危化品使用
+    "100714": 危化品存储
+    "100715": 化工类
+    "100716": 医药类
+  aliases:
+    生产企业: "100711"
+    经营企业: "100712"
+    使用企业: "100713"
+    存储企业: "100714"
+    化工: "100715"
+    医药: "100716"
+
+fire_hazard:
+  label: 火灾危险性
+  source: doc  # fire_hazard_code（仓库/装置）
+  confirmed: true
+  values:
+    "101311": 甲类
+    "101312": 乙类
+    "101313": 丙类
+    "101314": 丁类
+    "101315": 戊类
+  aliases:
+    甲: "101311"
+    乙: "101312"
+    丙: "101313"
+    丁: "101314"
+    戊: "101315"
+
+warehouse_use:
+  label: 仓库使用类型
+  source: doc  # base_t_warehouse_draft.use_type_code
+  confirmed: true
+  values:
+    "105611": 危化品仓库
+    "105612": 普通仓库
+    "105613": 存储仓库
+    "105614": 剧毒品仓库
+  aliases:
+    危化品: "105611"
+    普通: "105612"
+    剧毒: "105614"
+
+running_status:
+  label: 运行状态
+  source: doc  # 仓库/装置 running_status；装置数据中另有 3 条取值 2，含义待确认
+  confirmed: true
+  values:
+    "0": 停用
+    "1": 运行
+    "2": 待业务确认
+  aliases:
+    停用: "0"
+    停运: "0"
+    运行: "1"
+    在用: "1"
+    启用: "1"
+
+yes_no:
+  label: 是否
+  source: doc
+  confirmed: true
+  values:
+    "0": 否
+    "1": 是
+
+risk_rating:
+  label: 固有风险等级编码
+  source: inferred  # 102311-102314，文档未给出含义
+  confirmed: false
+  status: 暂不使用
+  note: >-
+    暂不使用：现有 15 个指标都不引用 base_t_enterprise_draft.risk_rating_code，
+    业务给出 102311–102314 的含义后再启用。
+  values:
+    "102311": 待业务确认
+    "102312": 待业务确认
+    "102313": 待业务确认
+    "102314": 待业务确认

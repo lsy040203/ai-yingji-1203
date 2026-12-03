@@ -1,0 +1,12 @@
+# 每 5 分钟跑一次告警检查。
+[Unit]
+Description=每 5 分钟检查一次 AI 应急问答 Agent 告警窗口
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=15s
+Unit=yingji-alerts.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,33 @@
+# AI 应急问答 Agent —— 进程托管（Linux systemd）。
+#
+# 为什么是 Restart=always：要求是"手动杀进程后 1 分钟内恢复"。`Restart=always`
+# 覆盖正常退出和 kill -9；`RestartSec=5` 是两次拉起之间的间隔，所以最坏 5 秒多就回来。
+#
+# 安装（推荐用 deploy/install-systemd.sh 渲染 __APP_ROOT__ / __RUN_USER__ 后再启用）：
+#   sudo cp deploy/systemd/yingji-agent.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now yingji-agent
+#   验证：sudo systemctl kill -s KILL yingji-agent && sleep 20 && curl -s localhost:8000/health
+#
+# 这台机器上的 .env 由应用自己按仓库根目录读取（app/config.py::load_dotenv），
+# 所以不用 EnvironmentFile；需要额外环境变量的（例如给子命令用）用 Environment= 追加。
+[Unit]
+Description=AI 应急问答 Agent（单实例 HTTP API）
+Documentation=file://__APP_ROOT__/deploy/README.md
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__RUN_USER__
+WorkingDirectory=__APP_ROOT__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__APP_ROOT__/.venv/bin/python -m app.cli serve --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+# 日志进 journald：journalctl -u yingji-agent -f
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

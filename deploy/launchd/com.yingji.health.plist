@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  探活（`/health` 每分钟探活，失败通知负责人；macOS launchd）。
+
+  `StartInterval=60` 每分钟跑一次 `scripts/check_health.py`。脚本自己会在同一轮里重试
+  3 次（间隔 2 秒），所以托管进程重启的那几秒不会误报；连续失败才发告警。
+
+  告警渠道由 `ALERT_WEBHOOK_URL` 决定（飞书群机器人）。写在这里而不是
+  命令行里，是为了不把 webhook 地址散落到多处；渲染脚本会把 __ALERT_WEBHOOK__ 换成
+  安装时 `ALERT_WEBHOOK_URL=... deploy/install.sh` 传入的值，没传就留空（退化为日志）。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yingji.health</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__APP_ROOT__/.venv/bin/python</string>
+        <string>__APP_ROOT__/scripts/check_health.py</string>
+        <string>--url</string>
+        <string>http://127.0.0.1:8000</string>
+        <string>--json</string>
+        <string>__LOG_DIR__/health-last.json</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__APP_ROOT__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+        <key>ALERT_WEBHOOK_URL</key>
+        <string>__ALERT_WEBHOOK__</string>
+        <!-- 探活 /v1/status 用的 Key（readonly 就够）；install.sh 会渲染这个值 -->
+        <key>HEALTH_API_KEY</key>
+        <string>__HEALTH_API_KEY__</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>60</integer>
+
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/health.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/health.err.log</string>
+</dict>
+</plist>

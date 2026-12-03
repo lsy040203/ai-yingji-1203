@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 应急问答 Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">AI</div><div><strong>应急问答 Agent</strong><span>Console</span></div></div>
+      <div class="side-section"><div class="eyebrow">能力状态</div>
+        <div class="status-card"><span class="status-dot" id="model-dot"></span><div><b>模型 API</b><small id="model-status">检查中…</small></div></div>
+        <div class="status-card"><span class="status-dot" id="vector-dot"></span><div><b>向量检索</b><small id="vector-status">检查中…</small></div></div>
+      </div>
+      <div class="side-section samples"><div class="eyebrow">快速测试</div>
+        <button class="sample" data-question="统计上海企业数量">统计上海企业数量</button>
+        <button class="sample" data-question="危险化学品安全管理有哪些法规要求？">危险化学品法规要求</button>
+        <button class="sample" data-question="统计企业数量并说明相关法规要求">指标 + 法规组合问题</button>
+      </div>
+      <div class="side-footer"><span class="pulse"></span> Agent Loop Ready<br /><small>每轮只调用一个能力</small></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar"><div><div class="eyebrow">LIVE WORKSPACE</div><h1>问答工作台</h1></div><div class="top-actions"><input id="api-key" class="api-key-input" type="password" placeholder="API Key（key_id:key_secret）" autocomplete="off" spellcheck="false"><button id="key-btn" class="ghost-btn">保存 Key</button><a class="ghost-btn" href="/status" target="_blank" rel="noopener">运维状态</a><button id="trace-btn" hidden class="trace-btn">打开 Trace 窗口</button><button id="clear-btn" class="ghost-btn">新建会话</button></div></header>
+      <section class="conversation" id="conversation">
+        <div class="welcome-card"><div class="welcome-icon">✦</div><div><h2>开始问答</h2><p>输入业务指标或法规问题。新建会话后，原会话历史仍保留。</p></div></div>
+      </section>
+      <form class="composer" id="query-form">
+        <textarea id="question" rows="2" placeholder="例如：统计上海企业数量并说明相关法规要求" required></textarea>
+        <div class="composer-bar"><span>Enter 发送 · Shift + Enter 换行</span><div class="composer-actions"><button id="cancel-btn" class="cancel-btn" type="button" disabled>取消运行</button><button id="send-btn" type="submit"><span>运行 Agent</span><i>↗</i></button></div></div>
+      </form>
+    </main>
+
+    <aside class="inspector">
+      <div class="inspector-head"><div><div class="eyebrow">RUN INSPECTOR</div><h2>执行详情</h2></div><span id="run-status" class="status-pill idle">待运行</span></div>
+      <div id="inspector-empty" class="empty-state"><div class="empty-icon">◌</div><p>运行问题后，这里会显示<br />意图、任务和 observation</p></div>
+      <div id="inspector-content" class="hidden">
+        <div class="metric-grid"><div><small>循环轮次</small><b id="loop-count">—</b></div><div><small>入口原因</small><b id="entry-reason">—</b></div></div>
+        <div class="detail-block"><div class="detail-title">Intent</div><div id="intent-detail" class="detail-value">—</div></div>
+        <div class="detail-block"><div class="detail-title">候选任务</div><div id="task-list" class="task-list"></div></div>
+        <div class="detail-block"><div class="detail-title">执行 Trace</div><div id="trace-list" class="trace-list"></div></div>
+      </div>
+    </aside>
+  </div>
+  <script src="/telemetry.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

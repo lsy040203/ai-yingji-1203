@@ -1,0 +1,173 @@
+# 法规知识库文档目录（scripts/ingest_regulations.py 读取）
+#
+# file: data/raw/rag_documents 下的文件名
+# structure: article（第X章/第X条）| standard（编号小节）| notice（一、二、分节）
+# status: 现行 | 废止；废止文档不参与检索
+# 未知字段留空，不要猜测。
+# source_url / retrieved_at：原文来源页与取回日期。只有从官方公开页面取回、并核对过
+#   章条结构的文件才登记；标“现行”必须有该版本的证据（见每条的 source_note）。
+# scripts/check_references.py 会检查这些字段。
+version: regulations-1.2
+documents:
+  - doc_id: aqjg-40-2011
+    file: 危险化学品重大危险源安全监督管理规定.md
+    title: 危险化学品重大危险源监督管理暂行规定
+    doc_no: 国家安全生产监督管理总局令第40号（第79号修正）
+    issuer: 国家安全生产监督管理总局
+    level: 国家
+    year: 2011
+    effective_date: "2011-12-01"
+    status: 现行
+    structure: article
+
+  - doc_id: db32t-3956-2020
+    file: 3956-2020化工企业安全风险分区分级规则.md
+    title: 化工企业安全风险分区分级规则
+    doc_no: DB32/T 3956—2020
+    issuer: 江苏省市场监督管理局
+    level: 省
+    year: 2020
+    effective_date: "2021-01-15"
+    status: 现行
+    structure: standard
+
+  - doc_id: jyjf-148-2021
+    file: 关于转发应急管理部危险化学品安全生产风险监测预警系统分级巡查抽查管理办法（试行）等五项制度的通知.md
+    title: 关于转发《应急管理部危险化学品安全生产风险监测预警系统分级巡查抽查管理办法（试行）》等五项制度的通知
+    doc_no: 晋应急发〔2021〕148号
+    issuer: 山西省应急管理厅
+    level: 省
+    year: 2021
+    effective_date:
+    status: 现行
+    structure: article
+
+  - doc_id: yyj-99-2021
+    file: 扬州市危化品安全生产监管平台运行办法（试行）（文）.md
+    title: 扬州市危化品安全生产监管平台运行办法（试行）
+    doc_no: 扬应急〔2021〕99号
+    issuer: 扬州市应急管理局
+    level: 市
+    year: 2021
+    effective_date:
+    status: 现行
+    structure: article
+    skip_headings: [扬州市危化品安全生产监管平台, 运行办法（试行）]  # OCR split the title over two headings
+
+  - doc_id: yyj-47-2021
+    file: 扬应急〔2021〕47号+关于加快危险化学品安全监管平台对接和加强运维管理的通知.md
+    title: 关于加快危险化学品安全监管平台对接和加强运维管理的通知
+    doc_no: 扬应急〔2021〕47号
+    issuer: 扬州市应急管理局
+    level: 市
+    year: 2021
+    effective_date:
+    status: 现行
+    structure: notice
+
+  - doc_id: yyj-5-2022
+    file: 扬应急〔2022〕5号 关于加强扬州市危化品安全监管平台运行管理的通知.md
+    title: 关于加强扬州市危化品安全监管平台运行管理的通知
+    doc_no: 扬应急〔2022〕5号
+    issuer: 扬州市应急管理局
+    level: 市
+    year: 2022
+    effective_date:
+    status: 现行
+    structure: notice
+
+  # ------------------------------ 上位法 ------------------------------
+  # 原文由官方公开页面取回后转 Markdown，未改写、未删条。章条数经脚本核对：
+  #   7 章 119 条；四个独立官方来源（浙江/云南/厦门/江苏检察）条文逐条一致，
+  #   gov.cn《主席令第八十八号》证实 2021-06-10 通过、2021-09-01 施行，
+  #   gov.cn《关于修改安全生产法的决定》逐条比对确认修正后条文文字（例：第九十二条“二倍”）。
+  - doc_id: aqscf-2021
+    file: 中华人民共和国安全生产法（2021年修正）.md
+    title: 中华人民共和国安全生产法
+    doc_no: 中华人民共和国主席令第八十八号（2021年第三次修正）
+    issuer: 全国人民代表大会常务委员会
+    level: 国家
+    year: 2021
+    effective_date: "2021-09-01"
+    status: 现行
+    structure: article
+    source_url: https://hrss.yn.gov.cn/NewsView.aspx?NewsID=44746&ClassID=682
+    retrieved_at: "2026-10-08"
+    source_note: >-
+      2021 年第三次修正后的现行版。交叉核对：https://yjt.zj.gov.cn/art/2024/11/6/art_1229892438_2564469.html 、
+      http://cg.xm.gov.cn/xxgk/zwgkml/zdgkwj/cgflfg/202311/t20231103_2795983.htm ；
+      施行日期见 https://www.gov.cn/xinwen/2021-06/10/content_5616885.htm ；
+      修正条文见 https://www.gov.cn/xinwen/2021-06/11/content_5616916.htm 。
+
+  # 原文由官方公开页面取回后转 Markdown，未改写、未删条。章条数经脚本核对：8 章 102 条；
+  #   与 gov.cn 公布的 2011 年原本逐条比对，只有第六条(五)、第五十三条不同，
+  #   正是《国务院关于修改部分行政法规的决定》(2013-12-07) 的修正内容，故为 2013 年修订后的现行版。
+  # GB 30871《危险化学品企业特殊作业安全规范》、GB 18218《危险化学品重大危险源辨识》是
+  #   受版权保护的国家标准，未取原文、未入库。
+  - doc_id: wxhxp-591-2013
+    file: 危险化学品安全管理条例（2013年修订）.md
+    title: 危险化学品安全管理条例
+    doc_no: 国务院令第591号（2013年国务院令第645号修订）
+    issuer: 国务院
+    level: 国家
+    year: 2011
+    effective_date: "2011-12-01"
+    status: 现行
+    structure: article
+    source_url: https://yjgl.gd.gov.cn/gk/flfgbz/fg/content/post_4497409.html
+    retrieved_at: "2026-10-08"
+    source_note: >-
+      2013 年修订后的现行版。交叉核对：http://yjglt.nmg.gov.cn/yjt_index/law/202101/t20210125_753699.html ；
+      2011 年原本见 https://www.gov.cn/zhengce/2011-03/11/content_2602576.htm 。
+
+  # ------------------ 应急管理部规范性文件 ------------------
+  # 来源：应急管理部官网《应急管理部关于印发〈化工园区安全风险排查治理导则（试行）〉和
+  #   〈危险化学品企业安全风险隐患排查治理导则〉的通知》（应急〔2019〕78号）页面正文下载区的两个 PDF 附件，
+  #   均为带文本层的 PDF（不是扫描件）。
+  # 转换方式：PDF 文本层机械抽取（FlateDecode 流 + /ToUnicode CMap），不是 OCR、不是人工转录、没有改写；
+  #   正文用"去空白后逐字比对"验证与 PDF 完全一致，附表用"字符多重集比对"验证（表格单元格的书写顺序
+  #   与视觉顺序不一致，只允许顺序不同）；唯一允许的删除是页脚页码。
+  # 结构核对：化工园区导则 8 章（1..8 连续）+ 附录定义和术语 + 附件《化工园区安全风险排查治理检查表》；
+  #   隐患排查导则 6 章（1..6 连续）+ 附录定义和术语 + 附件《安全风险隐患排查表》（9 张附表）。
+  # structure 用 standard 而不是 article：两份导则都用"1 / 1.1 / 1.1.1"条式编号，全文没有"第X条"，
+  #   按 article 切分拿不到引用路径；standard 模式与 DB32/T 3956—2020 同一套处理（章标题进 citation）。
+  # 已知转写缺口（只有一处，已在正文里就地标注）：化工园区导则的"分值计算公式"在原 PDF 里是
+  #   分式 + 求和号排版，文本层抽出来是错乱的私用区字形（如 Z = ΣEi/165×100 被抽成 "1100165niiEZ" + 私用区符号），
+  #   无法忠实线性化，故在该处留占位说明、不转写，也不按记忆补写公式。
+  - doc_id: yj-78-2019-1
+    file: 化工园区安全风险排查治理导则（试行）.md
+    title: 化工园区安全风险排查治理导则（试行）
+    doc_no: 应急〔2019〕78号 附件1
+    issuer: 应急管理部
+    level: 国家
+    year: 2019
+    effective_date: "2019-08-12"
+    status: 现行
+    structure: standard
+    source_url: https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374146.shtml
+    retrieved_at: "2026-10-08"
+    source_note: >-
+      文件正文落款 2019年8月12日（mem.gov.cn 页面的"成文日期/发布日期"元数据显示 2019年08月16日）；
+      文件本身没有单列施行日期，故 effective_date 取落款日期，含义是"自印发之日起执行"。
+      原文 PDF 附件直达：https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/P020201207626884925717.pdf ；
+      同页另附《危险化学品企业安全风险隐患排查治理导则》（yj-78-2019-2）。
+      转换校验：章条结构与原文逐条核对。
+
+  - doc_id: yj-78-2019-2
+    file: 危险化学品企业安全风险隐患排查治理导则.md
+    title: 危险化学品企业安全风险隐患排查治理导则
+    doc_no: 应急〔2019〕78号 附件2
+    issuer: 应急管理部
+    level: 国家
+    year: 2019
+    effective_date: "2019-08-12"
+    status: 现行
+    structure: standard
+    source_url: https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/t20201207_374146.shtml
+    retrieved_at: "2026-10-08"
+    source_note: >-
+      文件正文落款 2019年8月12日（mem.gov.cn 页面元数据"成文日期/发布日期"显示 2019年08月16日）；
+      文件未单列施行日期，effective_date 取落款日期。
+      原文 PDF 附件直达：https://www.mem.gov.cn/gk/zfxxgkpt/fdzdgknr/202012/P020201207626885359760.pdf 。
+      正文 6 章 + 附录定义和术语 + 附件《安全风险隐患排查表》9 张附表全部转换；附表里的"排查依据"
+      引用了《安全生产法》第十八条等 2021 年修正前的条款号，属于该导则原文表述，未作改动。

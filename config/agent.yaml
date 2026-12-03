@@ -1,0 +1,19 @@
+version: agent-1.1
+loop:
+  max_loops: 8
+  max_seconds: 90
+  max_replans: 1
+steps:
+  intent_timeout_s: 6
+  routing_timeout_s: 8
+  agent_timeout_s: 40
+  compose_timeout_s: 12
+  compose_max_chars: 400
+tasks:
+  sql_query_business_metrics_skill:
+    timeout_ms: 10000
+    max_retries: 1
+  qa_rag_mcp:
+    timeout_ms: 20000
+    max_retries: 1
+    top_k: 5

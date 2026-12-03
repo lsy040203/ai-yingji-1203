@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Trace Viewer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="trace-page">
+  <main class="trace-shell">
+    <header class="trace-header"><div><div class="eyebrow">AGENT OBSERVABILITY</div><h1>Trace Viewer</h1><p>实时查看最近一次 Agent Loop 的状态、任务和每一步 observation。</p></div><div class="trace-live"><span class="pulse"></span><span id="refresh-label">每 1 秒刷新</span></div></header>
+    <section id="trace-empty" class="trace-empty"><div class="empty-icon">◌</div><h2>等待 Agent Run</h2><p>从问答工作台提交一个问题后，这里会显示业务事件；后端节点日志与浏览器事件分别采集，未合并时不代表完整链路。</p></section>
+    <section id="trace-content" class="hidden">
+      <div class="trace-overview">
+        <div><small>状态</small><b id="trace-status">—</b></div><div><small>入口原因</small><b id="trace-entry">—</b></div><div><small>循环次数</small><b id="trace-loops">—</b></div><div><small>Trace ID</small><b id="trace-id">—</b></div>
+      </div>
+      <div class="trace-grid">
+        <section class="trace-card"><div class="trace-card-title">问题与意图</div><div id="trace-question" class="trace-question">—</div><div id="trace-intent" class="trace-intent">—</div></section>
+        <section class="trace-card"><div class="trace-card-title">候选任务</div><div id="trace-tasks" class="trace-tasks"></div></section>
+      </div>
+      <section class="timeline-card"><div class="trace-card-title">事件时间线</div><div id="trace-timeline" class="timeline"></div></section>
+      <section class="timeline-card"><div class="trace-card-title">持久诊断证据</div>
+        <p id="diagnostic-state"></p><p class="muted">下方正文已按采集策略脱敏。导出的 HTML 包含业务结果与诊断正文，请按业务数据权限保管。</p>
+        <select id="diagnostic-filter"><option value="all">全部事件</option><option value="failed">失败</option><option value="retry">重试</option><option value="unadopted">未采用</option><option value="body_gap">正文缺失或截断</option></select>
+        <button id="trace-export" type="button">下载调用树与时间线（HTML）</button>
+        <p id="diagnostic-counter"></p><div id="diagnostic-list"></div><button id="diagnostic-more" type="button">再显示 100 条</button>
+      </section>
+      <details class="raw-card"><summary>查看原始 Trace JSON</summary><pre id="trace-json"></pre></details>
+    </section>
+  </main>
+  <script src="/telemetry.js"></script>
+  <script src="/trace.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: yingji-learning1103
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?missing .env.local}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./bootstrap.local.sql:/docker-entrypoint-initdb.d/01-bootstrap.sql:ro
+      - ./restore-business.sh:/docker-entrypoint-initdb.d/02-restore-business.sh:ro
+      - ../../database/yingji.sql.gz:/snapshots/yingji.sql.gz:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -h127.0.0.1 -uroot -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  mysql-data:

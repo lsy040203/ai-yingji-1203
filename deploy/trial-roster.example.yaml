@@ -1,0 +1,45 @@
+# 试运行名单
+#
+# 复制成 deploy/trial-roster.yaml 后按真实名单填写，然后：
+#   .venv/bin/python scripts/manage_api_keys.py issue-trial --roster deploy/trial-roster.yaml \
+#       --out reports/trial/trial-keys-$(date +%Y%m%d).md
+# 发放后可用下面这条从运维库重建"名单 ↔ Key"对应表：
+#   .venv/bin/python scripts/manage_api_keys.py roster
+#
+# 规则：
+#   * 3–5 人，覆盖至少 2 个区县和市级；
+#   * **不要写真人姓名**：用岗位 + 占位编号（本文件是示例，全部是占位名）；
+#   * `counties` 是数据范围（`api_keys.county_scope`），按职责给；市级/全量写空数组或省略；
+#   * 编码用行政区划代码或中文名均可（扬州：321002 广陵区 / 321003 邗江区 / 321012 江都区 /
+#     321023 宝应县 / 321081 仪征市 / 321084 高邮市），要给多个就写成数组。
+#
+# 本文件只做示例，不参与任何自动流程；真实名单文件 deploy/trial-roster.yaml 请勿随发布包分发。
+
+trial: 试运行第一批
+expires_in_days: 30        # 试运行 4 周，留一点余量；到期后用 issue-trial 重发
+members:
+  - name: 试用者-市级-01          # 占位名，真实名单请写"岗位-区县-编号"
+    tenant: yangzhou              # 租户 ID：数据与审计都按它隔离
+    role: user
+    counties: []                  # 市级：不限区县
+    note: 市局-危化科
+  - name: 试用者-市级-02
+    tenant: yangzhou
+    role: user
+    counties: []
+    note: 市局-执法支队
+  - name: 试用者-高邮-01
+    tenant: gaoyou
+    role: user
+    counties: ["321084"]          # 高邮市
+    note: 高邮局-危化科
+  - name: 试用者-江都-01
+    tenant: jiangdu
+    role: user
+    counties: ["321012"]          # 江都区
+    note: 江都局-安全监管
+  - name: 试用者-邗江-01
+    tenant: hanjiang
+    role: user
+    counties: ["321003"]          # 邗江区
+    note: 邗江局-综合科

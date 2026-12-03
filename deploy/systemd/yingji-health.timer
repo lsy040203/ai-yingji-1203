@@ -1,0 +1,14 @@
+# 每分钟触发一次探活。
+# 安装：sudo systemctl enable --now yingji-health.timer
+# 手工试跑一次：sudo systemctl start yingji-health.service
+[Unit]
+Description=每分钟跑一次 AI 应急问答 Agent 探活
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+AccuracySec=5s
+Unit=yingji-health.service
+
+[Install]
+WantedBy=timers.target

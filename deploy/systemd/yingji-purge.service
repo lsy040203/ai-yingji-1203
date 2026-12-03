@@ -1,0 +1,16 @@
+# 数据保留清理（按天执行；Linux systemd）。
+#
+# 每天 03:10（备份之后）删除 180 天前的 trace / 审计 / 反馈；180 天是默认值，
+# 业务方定了别的天数就改 ExecStart 里的数字（同时改 launchd 的 plist）。
+# `--yes` 是必须的：脚本默认只演练不删除，定时任务里显式写出来。
+# 手工跑一次：sudo systemctl start yingji-purge.service
+[Unit]
+Description=AI 应急问答 Agent 数据保留清理（默认 180 天）
+Documentation=file://__APP_ROOT__/deploy/README.md
+
+[Service]
+Type=oneshot
+User=__RUN_USER__
+WorkingDirectory=__APP_ROOT__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__APP_ROOT__/.venv/bin/python __APP_ROOT__/scripts/purge_ops_data.py --days 180 --yes

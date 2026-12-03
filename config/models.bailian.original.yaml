@@ -1,0 +1,52 @@
+# 模型 Gateway 配置
+#
+# providers: 连接信息只写环境变量名，不写密钥。
+# routes:    环节 -> 主模型、备用模型链、超时、temperature。
+# 环境变量 LLM_ROUTE_<环节大写>（如 LLM_ROUTE_COMPOSE=qwen-plus）可覆盖单个环节的主模型。
+# 模型名需按 DashScope 账号实际可用模型确认。
+version: models-1.0
+
+providers:
+  dashscope:
+    base_url_env: OPENAI_API_BASE
+    api_key_env: OPENAI_API_KEY
+
+routes:
+  agent:
+    provider: dashscope
+    # 单循环 Agent：每轮携带完整 messages 与五件工具声明。
+    model: qwen-plus
+    fallback: [qwen-flash]
+    timeout_s: 25
+    temperature: 0
+  intent:
+    provider: dashscope
+    # 同一次调用承担上下文关系、澄清与路由判断；使用能稳定处理这些约束的主模型。
+    model: qwen-plus
+    fallback: [qwen-flash]
+    timeout_s: 8
+    temperature: 0
+  routing:
+    provider: dashscope
+    model: qwen-plus
+    fallback: [qwen-flash]
+    timeout_s: 10
+    temperature: 0
+  sql_slots:
+    provider: dashscope
+    model: qwen-plus
+    fallback: [qwen-flash]
+    timeout_s: 10
+    temperature: 0
+  rag_answer:
+    provider: dashscope
+    model: qwen-plus
+    fallback: [qwen-flash]
+    timeout_s: 20
+    temperature: 0.1
+  compose:
+    provider: dashscope
+    model: qwen-max
+    fallback: [qwen-plus]
+    timeout_s: 20
+    temperature: 0.3

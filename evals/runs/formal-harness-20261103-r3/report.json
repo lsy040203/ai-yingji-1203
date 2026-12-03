@@ -1,0 +1,632 @@
+{
+  "batch": "formal-harness-20261103-r3",
+  "mode": "formal",
+  "repeat": 1,
+  "scored_at": "2026-11-03T23:26:07+08:00",
+  "dataset": {
+    "version": "v1.0",
+    "dataset_sha256": "af46bbef63c37cd543f7e1207ba56c48837c586d5312371643645dda85af6612",
+    "freeze": {
+      "business_date": "2026-10-08",
+      "timezone": "Asia/Shanghai",
+      "account_scope": "全市（可信本地评测身份，不附加区县数据范围）",
+      "month_interval": "左闭右开",
+      "rules": [
+        "企业数量统计只计未删除企业（delete_status = 0），不擅自附加企业性质过滤。",
+        "作业、报警、隐患等业务记录按区县统计时，区县取自企业档案（不论企业档案删除标记）；找不到企业档案的记录区县为空，计入总数，不计入任何具名区县。",
+        "分组结果包含区县等维度为空的分组；空值统一记为 NULL。",
+        "隐患只计未删除记录（delete_status = 0）。超期报警处置状态：0 未处置、1 已处置。",
+        "“危化企业”= 企业性质为危化品生产、经营、使用、存储（100711–100714），不含化工类、医药类。",
+        "动火作业级别：特级=1、一级=2、二级=3；作业单位类型：1 内部单位、2 承包商/外包。",
+        "化学品与工艺“涉及企业数”按企业去重。",
+        "整数精确比较；本批次没有浮点结果，不设容差。",
+        "排序题按有序结果比较；排序键相同的行可以互换顺序；取前 N 条时，若第 N 条与之后的行排序键并列，允许并列行中的任意组合。",
+        "无序结果按规范化后的行多重集合比较；列表题按声明的关键列集合比较。"
+      ]
+    }
+  },
+  "system": {
+    "fingerprint": "951d20676259ea55bd091a3559db04d4bf2c70348006decd00a6845b879f196a",
+    "transport": "HTTP POST http://127.0.0.1:18000/v1/agent/run"
+  },
+  "completeness": {
+    "expected_turns": 110,
+    "recorded_turns": 110,
+    "missing_turns": [],
+    "satisfaction_pending": 0,
+    "partial_report": false,
+    "notes": [],
+    "business_date_mismatch": []
+  },
+  "routing": {
+    "definition": "tool_path",
+    "correct": 102,
+    "total": 110,
+    "accuracy_pct": 92.73,
+    "by_path": {
+      "SQL": {
+        "correct": 50,
+        "total": 57
+      },
+      "RAG": {
+        "correct": 36,
+        "total": 36
+      },
+      "SQL+RAG": {
+        "correct": 10,
+        "total": 10
+      },
+      "澄清": {
+        "correct": 3,
+        "total": 4
+      },
+      "直接回答": {
+        "correct": 3,
+        "total": 3
+      },
+      "无有效输出": {
+        "correct": 0,
+        "total": 0
+      }
+    },
+    "confusion": {
+      "SQL": {
+        "直接回答": 3,
+        "SQL": 50,
+        "SQL+RAG": 1,
+        "无有效输出": 1,
+        "澄清": 2
+      },
+      "RAG": {
+        "RAG": 36
+      },
+      "SQL+RAG": {
+        "SQL+RAG": 10
+      },
+      "澄清": {
+        "直接回答": 1,
+        "澄清": 3
+      },
+      "直接回答": {
+        "直接回答": 3
+      }
+    },
+    "legacy_by_mode": {
+      "simple_sql": {
+        "correct": 45,
+        "total": 52
+      },
+      "simple_rag": {
+        "correct": 35,
+        "total": 36
+      },
+      "complex": {
+        "correct": 10,
+        "total": 15
+      },
+      "clarify": {
+        "correct": 3,
+        "total": 4
+      },
+      "unsupported": {
+        "correct": 0,
+        "total": 3
+      }
+    }
+  },
+  "sql": {
+    "correct": 60,
+    "total": 72,
+    "accuracy_pct": 83.33,
+    "by_category": {
+      "SQL单轮": {
+        "correct": 35,
+        "total": 40
+      },
+      "多轮对话": {
+        "correct": 6,
+        "total": 12
+      },
+      "组合单轮": {
+        "correct": 19,
+        "total": 20
+      }
+    }
+  },
+  "rag_recall": {
+    "targets": 43,
+    "mean_recall_at_5": 0.9883720930232558,
+    "full_hit_targets": 42,
+    "zero_hit_targets": 0
+  },
+  "rag_satisfaction": {
+    "targets": 43,
+    "scored": 43,
+    "pending": 0,
+    "mean_score": 3.86046511627907,
+    "mean_score_scored_only": 3.86046511627907,
+    "distribution": {
+      "1": 0,
+      "2": 3,
+      "3": 10,
+      "4": 20,
+      "5": 10
+    },
+    "manual_corrections": 0,
+    "judge_model": "qwen3.8-max",
+    "judge_prompt_version": "satisfaction-judge-v1"
+  },
+  "cost": {
+    "runs": 110,
+    "metered_runs": 109,
+    "metering_coverage_pct": 99.09,
+    "mean_llm_tokens_per_run": null,
+    "observed_llm_tokens_lower_bound": 1365323,
+    "mean_requests_per_run": 3.709090909090909,
+    "mean_requests_by_kind": {
+      "llm": 2.7636363636363637,
+      "embedding": 0.4727272727272727,
+      "rerank": 0.4727272727272727
+    },
+    "usage_missing_runs": 1,
+    "by_type": {
+      "单轮·RAG单轮": {
+        "runs": 25,
+        "metered_runs": 25,
+        "mean_llm_tokens": 9192.08,
+        "observed_tokens_lower_bound": 229802,
+        "mean_requests": 4.12
+      },
+      "单轮·SQL单轮": {
+        "runs": 40,
+        "metered_runs": 39,
+        "mean_llm_tokens": null,
+        "observed_tokens_lower_bound": 564722,
+        "mean_requests": 3.35
+      },
+      "单轮·组合单轮": {
+        "runs": 15,
+        "metered_runs": 15,
+        "mean_llm_tokens": 21855.266666666666,
+        "observed_tokens_lower_bound": 327829,
+        "mean_requests": 5.6
+      },
+      "单轮·路由边界": {
+        "runs": 10,
+        "metered_runs": 10,
+        "mean_llm_tokens": 8991.2,
+        "observed_tokens_lower_bound": 89912,
+        "mean_requests": 3.1
+      },
+      "多轮每轮·多轮对话": {
+        "runs": 20,
+        "metered_runs": 20,
+        "mean_llm_tokens": 7652.9,
+        "observed_tokens_lower_bound": 153058,
+        "mean_requests": 2.8
+      }
+    }
+  },
+  "latency": {
+    "single": {
+      "n": 88,
+      "mean_s": 11.708477272727272,
+      "p50_s": 10.326,
+      "p95_s": 24.636,
+      "failed_n": 2,
+      "failed_durations_s": [
+        38.834,
+        6.093
+      ]
+    },
+    "multi_per_turn": {
+      "n": 20,
+      "mean_s": 8.46705,
+      "p50_s": 6.094,
+      "p95_s": 16.519,
+      "failed_n": 0,
+      "failed_durations_s": []
+    },
+    "multi_group": {
+      "n": 10,
+      "mean_s": 16.9341,
+      "p50_s": 14.116,
+      "p95_s": 33.269,
+      "failed_groups": 0
+    },
+    "missing_timing": 0,
+    "throttle_wait_total_s": 0
+  },
+  "failures": [
+    {
+      "case_id": "数查01",
+      "category": "SQL单轮",
+      "subcategory": "基础计数",
+      "repeat": 1,
+      "turn": 1,
+      "question": "现在平台里一共有多少家企业？",
+      "run_id": "run_eval_3bcf407311984091",
+      "trace_id": "6a4f43aef8a74ea483d4c6b431a7fd19",
+      "status": "succeeded",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 SQL；金标能力 ['SQL']",
+      "actual": "路径 直接回答；工具 无"
+    },
+    {
+      "case_id": "数查01",
+      "category": "SQL单轮",
+      "subcategory": "基础计数",
+      "repeat": 1,
+      "turn": 1,
+      "question": "现在平台里一共有多少家企业？",
+      "run_id": "run_eval_3bcf407311984091",
+      "trace_id": "6a4f43aef8a74ea483d4c6b431a7fd19",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "数查01-S1",
+      "expected": "企业数量；未删除企业；不擅自增加企业性质过滤。",
+      "actual": "没有执行业务数据查询",
+      "node_zh": "路由选择"
+    },
+    {
+      "case_id": "数查21",
+      "category": "SQL单轮",
+      "subcategory": "时间与多条件筛选",
+      "repeat": 1,
+      "turn": 1,
+      "question": "2026 年 9 月仪征的特殊作业超期报警里，还没处置的有多少条？",
+      "run_id": "run_eval_40f362eff9304786",
+      "trace_id": "e976a7824b3045d5b46b87620e516ab4",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "数查21-S1",
+      "expected": "超期报警计数；仪征；未处置；报警时间在 9 月（不能用作业开始时间）。",
+      "actual": "数值不一致：标准 2510，实际 ['2414']",
+      "node_zh": "指标填槽（查询对象、条件或口径与标准不符）"
+    },
+    {
+      "case_id": "数查22",
+      "category": "SQL单轮",
+      "subcategory": "时间与多条件筛选",
+      "repeat": 1,
+      "turn": 1,
+      "question": "今年上半年，“一级动火作业超过8小时”这类报警有多少条？",
+      "run_id": "run_eval_7b8ed0db6fbf47a0",
+      "trace_id": "af57c00a041f475b97c5644d32bd0685",
+      "status": "partial",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 SQL；金标能力 ['SQL']",
+      "actual": "路径 SQL+RAG；工具 ['catalog_search', 'query_metrics', 'query_metrics', 'query_metrics', 'query_metrics', 'catalog_search', 'query_metrics', 'regulation.search']"
+    },
+    {
+      "case_id": "数查22",
+      "category": "SQL单轮",
+      "subcategory": "时间与多条件筛选",
+      "repeat": 1,
+      "turn": 1,
+      "question": "今年上半年，“一级动火作业超过8小时”这类报警有多少条？",
+      "run_id": "run_eval_7b8ed0db6fbf47a0",
+      "trace_id": "af57c00a041f475b97c5644d32bd0685",
+      "status": "partial",
+      "metric": "SQL准确率",
+      "target": "数查22-S1",
+      "expected": "超期报警计数；报警内容为一级动火作业超过8小时；报警时间 [2026-01-01, 2026-07-01)。",
+      "actual": "数值不一致：标准 1610，实际 ['7892']",
+      "node_zh": "权限与SQL校验"
+    },
+    {
+      "case_id": "数查30",
+      "category": "SQL单轮",
+      "subcategory": "分组统计",
+      "repeat": 1,
+      "turn": 1,
+      "question": "今年的特殊作业超期报警，已处置和未处置的各有多少条？",
+      "run_id": "run_eval_2bec25a9cbc843f5",
+      "trace_id": "5b18785b0ef94ba9a4dcdc29252fd186",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "数查30-S1",
+      "expected": "超期报警计数；报警时间在 2026 年；按处置状态分组。",
+      "actual": "分组行数不一致：标准 2 行，实际 1 行",
+      "node_zh": "指标填槽（查询对象、条件或口径与标准不符）"
+    },
+    {
+      "case_id": "数查36",
+      "category": "SQL单轮",
+      "subcategory": "排序明细",
+      "repeat": 1,
+      "turn": 1,
+      "question": "平台里有哪些企业涉及加氢工艺？把名单列给我。",
+      "run_id": "run_eval_ccb55c6464f24534",
+      "trace_id": "7122be4d9b0e45a280673c209610df2c",
+      "status": "failed",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 SQL；金标能力 ['SQL']",
+      "actual": "路径 无有效输出；工具 ['catalog_search']"
+    },
+    {
+      "case_id": "数查36",
+      "category": "SQL单轮",
+      "subcategory": "排序明细",
+      "repeat": 1,
+      "turn": 1,
+      "question": "平台里有哪些企业涉及加氢工艺？把名单列给我。",
+      "run_id": "run_eval_ccb55c6464f24534",
+      "trace_id": "7122be4d9b0e45a280673c209610df2c",
+      "status": "failed",
+      "metric": "SQL准确率",
+      "target": "数查36-S1",
+      "expected": "高危工艺名称含“加氢”；输出涉及企业名单；按企业去重比较，不要求顺序。",
+      "actual": "没有执行业务数据查询",
+      "node_zh": "路由选择"
+    },
+    {
+      "case_id": "法规05",
+      "category": "RAG单轮",
+      "subcategory": "流程与实施要求",
+      "repeat": 1,
+      "turn": 1,
+      "question": "园区准备改造供电系统，从安全管理要求看，供电保障需要满足哪些条件？",
+      "run_id": "run_eval_65cea2f7700c48d2",
+      "trace_id": "258bd81a94dd42ba804060d1e1744c51",
+      "status": "succeeded",
+      "metric": "RAG答案满意度",
+      "target": "法规05-R1",
+      "node_zh": "答案生成",
+      "expected": "化工园区应能保障双电源供电；供电应满足园区各企业和配套设施生产、生活及应急用电需求；电源应可靠；不满足双电源供电在排查表中评 0 分",
+      "actual": "2 分：核心双电源要求基本覆盖，但遗漏0分评分要点，且将特殊装置30秒等要求泛化并扩展无依据内容，影响直接使用。"
+    },
+    {
+      "case_id": "法规14",
+      "category": "RAG单轮",
+      "subcategory": "流程与实施要求",
+      "repeat": 1,
+      "turn": 1,
+      "question": "我们的重大危险源经过评估已经不再构成了，想把它注销掉，需要怎么办？",
+      "run_id": "run_eval_6fc7d3d729f24bec",
+      "trace_id": "bf4e2d5f37734cafbaec0722109b0383",
+      "status": "succeeded",
+      "metric": "RAG证据召回",
+      "target": "法规14-R1",
+      "node_zh": "证据选择（召回/融合/重排/多样性筛选）",
+      "expected": "2 组必要证据",
+      "actual": "命中 1 组；前5证据 ['aqjg-40-2011#0027', 'yj-78-2019-2#0024', 'yj-78-2019-2#0025', 'aqjg-40-2011#0030', 'aqjg-40-2011#0003']"
+    },
+    {
+      "case_id": "组合03",
+      "category": "组合单轮",
+      "subcategory": "SQL与RAG独立目标",
+      "repeat": 1,
+      "turn": 1,
+      "question": "我要准备动火作业管理材料，先查 2026 年 9 月有多少次动火，再说明扬州监管平台报警收到属地督办后由谁处理、多久处理完。",
+      "run_id": "run_eval_b4f59be2cd6e41d4",
+      "trace_id": "9e08c5b931664146a6fea68d244f67d6",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "组合03-S1",
+      "expected": "全市动火作业数量；计划开始时间在 2026 年 9 月。",
+      "actual": "数值不一致：标准 1859，实际 ['48228']",
+      "node_zh": "指标填槽（查询对象、条件或口径与标准不符）"
+    },
+    {
+      "case_id": "多轮05",
+      "category": "多轮对话",
+      "subcategory": "SQL区县替换",
+      "repeat": 1,
+      "turn": 2,
+      "question": "那宝应呢？",
+      "run_id": "run_eval_47cd7e9e6e1c403c",
+      "trace_id": "4be0e352e0694a0a819826704a5e3722",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "多轮05-2-S1",
+      "expected": "仅替换区县为宝应，保留动火、今年。",
+      "actual": "数值不一致：标准 96，实际 ['323']",
+      "node_zh": "指标填槽（查询对象、条件或口径与标准不符）"
+    },
+    {
+      "case_id": "多轮06",
+      "category": "多轮对话",
+      "subcategory": "SQL时间替换",
+      "repeat": 1,
+      "turn": 1,
+      "question": "2026 年 9 月全市新发现了多少条隐患？",
+      "run_id": "run_eval_8e38dacbc65f44c3",
+      "trace_id": "531c891d052c483d9b45827d53b2841a",
+      "status": "succeeded",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 SQL；金标能力 ['SQL']",
+      "actual": "路径 直接回答；工具 无"
+    },
+    {
+      "case_id": "多轮06",
+      "category": "多轮对话",
+      "subcategory": "SQL时间替换",
+      "repeat": 1,
+      "turn": 1,
+      "question": "2026 年 9 月全市新发现了多少条隐患？",
+      "run_id": "run_eval_8e38dacbc65f44c3",
+      "trace_id": "531c891d052c483d9b45827d53b2841a",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "多轮06-1-S1",
+      "expected": "全市隐患数；发现日期在 2026 年 9 月。",
+      "actual": "没有执行业务数据查询",
+      "node_zh": "路由选择"
+    },
+    {
+      "case_id": "多轮06",
+      "category": "多轮对话",
+      "subcategory": "SQL时间替换",
+      "repeat": 1,
+      "turn": 2,
+      "question": "8 月呢？",
+      "run_id": "run_eval_0d8ff7e56cfa4683",
+      "trace_id": "72de2c4581714d35a3f215f50f996739",
+      "status": "clarify",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 SQL；金标能力 ['SQL']",
+      "actual": "路径 澄清；工具 无"
+    },
+    {
+      "case_id": "多轮06",
+      "category": "多轮对话",
+      "subcategory": "SQL时间替换",
+      "repeat": 1,
+      "turn": 2,
+      "question": "8 月呢？",
+      "run_id": "run_eval_0d8ff7e56cfa4683",
+      "trace_id": "72de2c4581714d35a3f215f50f996739",
+      "status": "clarify",
+      "metric": "SQL准确率",
+      "target": "多轮06-2-S1",
+      "expected": "保留对象，替换为 2026 年 8 月。",
+      "actual": "没有执行业务数据查询",
+      "node_zh": "路由选择"
+    },
+    {
+      "case_id": "多轮03",
+      "category": "多轮对话",
+      "subcategory": "SQL增加分组",
+      "repeat": 1,
+      "turn": 1,
+      "question": "全市有多少条隐患？",
+      "run_id": "run_eval_d232044378a84b4b",
+      "trace_id": "548617991f3a471e9d2e124f0037d083",
+      "status": "succeeded",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 SQL；金标能力 ['SQL']",
+      "actual": "路径 直接回答；工具 无"
+    },
+    {
+      "case_id": "多轮03",
+      "category": "多轮对话",
+      "subcategory": "SQL增加分组",
+      "repeat": 1,
+      "turn": 1,
+      "question": "全市有多少条隐患？",
+      "run_id": "run_eval_d232044378a84b4b",
+      "trace_id": "548617991f3a471e9d2e124f0037d083",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "多轮03-1-S1",
+      "expected": "全市未删除隐患数；不加时间条件。",
+      "actual": "没有执行业务数据查询",
+      "node_zh": "路由选择"
+    },
+    {
+      "case_id": "多轮03",
+      "category": "多轮对话",
+      "subcategory": "SQL增加分组",
+      "repeat": 1,
+      "turn": 2,
+      "question": "按区县分一下。",
+      "run_id": "run_eval_debaf34fbdc24819",
+      "trace_id": "5320612637c04df5acd271cc0bcea016",
+      "status": "clarify",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 SQL；金标能力 ['SQL']",
+      "actual": "路径 澄清；工具 无"
+    },
+    {
+      "case_id": "多轮03",
+      "category": "多轮对话",
+      "subcategory": "SQL增加分组",
+      "repeat": 1,
+      "turn": 2,
+      "question": "按区县分一下。",
+      "run_id": "run_eval_debaf34fbdc24819",
+      "trace_id": "5320612637c04df5acd271cc0bcea016",
+      "status": "clarify",
+      "metric": "SQL准确率",
+      "target": "多轮03-2-S1",
+      "expected": "保留对象与范围，增加区县分组。",
+      "actual": "没有执行业务数据查询",
+      "node_zh": "路由选择"
+    },
+    {
+      "case_id": "多轮07",
+      "category": "多轮对话",
+      "subcategory": "SQL增加分组",
+      "repeat": 1,
+      "turn": 2,
+      "question": "按作业类型拆开看看。",
+      "run_id": "run_eval_d064e4cafb814ad5",
+      "trace_id": "7ab8c3e577cb42cb8ba2e8e0e26675a5",
+      "status": "succeeded",
+      "metric": "SQL准确率",
+      "target": "多轮07-2-S1",
+      "expected": "保留今年，增加作业类型分组。",
+      "actual": "有 8 个分组的维度或数值不一致",
+      "node_zh": "指标填槽（查询对象、条件或口径与标准不符）"
+    },
+    {
+      "case_id": "多轮04",
+      "category": "多轮对话",
+      "subcategory": "RAG同一场景追问不同要求",
+      "repeat": 1,
+      "turn": 2,
+      "question": "那供电这块有什么要求？",
+      "run_id": "run_eval_c30e0c9ab1c343cb",
+      "trace_id": "577929b57f384d54a11d43229cbab5e5",
+      "status": "succeeded",
+      "metric": "RAG答案满意度",
+      "target": "多轮04-2-R1",
+      "node_zh": "答案生成",
+      "expected": "化工园区应能保障双电源供电；供电应满足园区各企业和配套设施生产、生活及应急用电需求，电源可靠",
+      "actual": "2 分：答案覆盖了化工园区双电源供电及满足生产、生活、应急用电且电源可靠两项要点，但混入企业负荷分级要求并表述为园区刚性条件，属重要适用对象错误。"
+    },
+    {
+      "case_id": "多轮10",
+      "category": "多轮对话",
+      "subcategory": "RAG同一主题追问条件或期限",
+      "repeat": 1,
+      "turn": 2,
+      "question": "评价报告做完要报给谁？",
+      "run_id": "run_eval_25257a80e8694c5c",
+      "trace_id": "eefb1c7741224c6787948458123b50bd",
+      "status": "succeeded",
+      "metric": "RAG答案满意度",
+      "target": "多轮10-2-R1",
+      "node_zh": "答案生成",
+      "expected": "将安全评价报告以及整改方案的落实情况报所在地县级人民政府安全生产监督管理部门备案；在港区内储存危险化学品的企业报港口行政管理部门备案",
+      "actual": "2 分：答案覆盖县级备案部门但错误要求港区企业同时向县级应急管理部门备案，构成重要适用对象错误。"
+    },
+    {
+      "case_id": "路由01",
+      "category": "路由边界",
+      "subcategory": "无上下文指代不明",
+      "repeat": 1,
+      "turn": 1,
+      "question": "帮我查一下那个企业的情况。",
+      "run_id": "run_eval_e146e51cc1724cc3",
+      "trace_id": "1e8ae8b7df1c4951a96e5be8e2c7f2cc",
+      "status": "succeeded",
+      "metric": "路由准确率",
+      "target": null,
+      "node_zh": "工具路径",
+      "expected": "路径 澄清；金标能力 []",
+      "actual": "路径 直接回答；工具 无"
+    }
+  ],
+  "review": {
+    "random": 10,
+    "targeted": 10,
+    "seed": 20261101,
+    "file": "evals/runs/formal-harness-20261103-r3/review_sample.jsonl"
+  }
+}

@@ -1,0 +1,28 @@
+# Agent Loop 预算。按真实 MySQL + Milvus + DashScope 环境的实测耗时设定：
+# 9 个典型问题 P50 5.9s，最大 15.6s。
+# 每步实际超时取 min(步骤超时, 剩余总预算)。
+version: agent-1.1
+
+loop:
+  max_loops: 8          # harness 最多 8 次 Agent 模型决策（一次可返回多个工具调用）
+  max_seconds: 60       # 整个 Run 的硬上限（实测最慢的组合问题 15.6s）
+  max_replans: 1
+
+steps:
+  intent_timeout_s: 6       # 仅 legacy 引擎：前置路由模型超时
+  routing_timeout_s: 8      # 仅 legacy 引擎：复杂问题 Planning 模型超时
+  agent_timeout_s: 25       # 单循环 Agent 每步模型超时；与 models.yaml 的 agent 路由一致
+  compose_timeout_s: 12     # 仅 legacy 引擎：独立润色超时；harness 无后置 compose
+  # 以下 compose_max_chars 仅供 legacy 引擎使用。草稿过长时直接返回模板答案：
+  # 长草稿润色时模型要重新输出全部字符，实测 55 字 1s / 1100 字 15s / 1315 字超时 20s，
+  # 而模板草稿本身已包含口径、数据截至日期和引用，润色只改措辞。
+  compose_max_chars: 400
+
+tasks:                      # 能力 -> 任务默认值；只对可重试错误重试
+  sql_query_business_metrics_skill:
+    timeout_ms: 10000       # 填参模型 10s 上限 + 只读查询；实测 2.4–2.6s
+    max_retries: 1
+  qa_rag_mcp:
+    timeout_ms: 20000       # embedding + 检索 + 生成；实测 8.8–13.1s
+    max_retries: 1
+    top_k: 5

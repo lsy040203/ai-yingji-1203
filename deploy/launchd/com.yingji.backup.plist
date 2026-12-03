@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  每日备份（macOS launchd）。
+
+  `StartCalendarInterval` 每天 02:30 跑 scripts/backup_ops.py（参数 keep=14）：运维库 +
+  milvus + config + skills + data/regulations 打包到 backups/<时间戳>/，并只保留最近
+  14 份（两周），避免磁盘被慢慢吃满（XML 注释里不能写连续两个连字符，所以命令行参数
+  只在下面的 ProgramArguments 里出现）。
+
+  02:30 是本地时间；机器休眠错过时间点的话 launchd 会在唤醒后补跑一次。
+  keep 只删 backups/ 下符合 <YYYYmmdd-HHMMSS> 命名的旧目录，不会碰别的东西。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yingji.backup</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__APP_ROOT__/.venv/bin/python</string>
+        <string>__APP_ROOT__/scripts/backup_ops.py</string>
+        <string>--keep</string>
+        <string>14</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__APP_ROOT__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>2</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/backup.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/backup.err.log</string>
+</dict>
+</plist>

@@ -1,0 +1,4851 @@
+{
+ "base_device_draft": {
+  "cn": "生产装置表",
+  "description": "生产装置表用于存储企业生产装置的相关信息，包含装置基本信息（如名称、型号、所在区域等）、安全管理信息、运行状态信息，以及其他相关信息（如企业编码、、审核状态、是否删除等）。",
+  "rows": 2012,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "danger_id",
+    "comment": "所属危险源 ID",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.413,
+    "documented": true
+   },
+   {
+    "name": "name",
+    "comment": "生成装置名称",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "no",
+    "comment": "",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.659,
+    "documented": true
+   },
+   {
+    "name": "region",
+    "comment": "所在区域",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.933,
+    "documented": true
+   },
+   {
+    "name": "normal_duty_people_num",
+    "comment": "正常当班人数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.005,
+    "documented": true
+   },
+   {
+    "name": "floor_num",
+    "comment": "层数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.838,
+    "documented": true,
+    "values": {
+     "0": 124,
+     "1": 84,
+     "2": 33,
+     "3": 28,
+     "5": 22,
+     "4": 22,
+     "6": 4,
+     "7": 3,
+     "20": 2,
+     "15": 1,
+     "44": 1,
+     "22": 1
+    }
+   },
+   {
+    "name": "area_covered",
+    "comment": "占地面积",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.54,
+    "documented": true
+   },
+   {
+    "name": "area_covered_unit",
+    "comment": "占地面积单位",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.265,
+    "documented": true,
+    "values": {
+     "㎡": 1478,
+     "m2": 1
+    }
+   },
+   {
+    "name": "production_date",
+    "comment": "投产日期",
+    "sql_type": "DATE",
+    "null_ratio": 0.693,
+    "documented": true
+   },
+   {
+    "name": "fire_hazard_code",
+    "comment": "火灾危险性编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.057,
+    "documented": true,
+    "values": {
+     "101313": 1201,
+     "101311": 513,
+     "101312": 87,
+     "101315": 54,
+     "101314": 43
+    }
+   },
+   {
+    "name": "risk_rating_code",
+    "comment": "风险等级编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.05,
+    "documented": true,
+    "values": {
+     "102311": 1541,
+     "102312": 226,
+     "102313": 94,
+     "102314": 51
+    }
+   },
+   {
+    "name": "use_type_code",
+    "comment": "设施用途类型编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.466,
+    "documented": true,
+    "values": {
+     "103211": 1075
+    }
+   },
+   {
+    "name": "running_status",
+    "comment": "运行状态 0: 停用 1: 启用",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 1343,
+     "1": 665,
+     "2": 3
+    }
+   },
+   {
+    "name": "fixed_assets",
+    "comment": "固定资产总值 (万元)",
+    "sql_type": "INT",
+    "null_ratio": 1.0,
+    "documented": true,
+    "values": {
+     "10000": 1
+    }
+   },
+   {
+    "name": "rating_status",
+    "comment": "是否评估固有风险等级【0: 否，1: 是】",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.931,
+    "documented": true,
+    "values": {
+     "0": 138,
+     "1": 1
+    }
+   },
+   {
+    "name": "check_status",
+    "comment": "审核状态，0: 草稿 1: 提交 2: 审批通过 3 审批不通过",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 1541,
+     "2": 404,
+     "3": 41,
+     "1": 26
+    }
+   },
+   {
+    "name": "model",
+    "comment": "设备型号",
+    "sql_type": "VARCHAR(30)",
+    "null_ratio": 1.0,
+    "documented": true,
+    "values": {
+     "/": 1
+    }
+   },
+   {
+    "name": "key_status",
+    "comment": "是否关键装置",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 1766,
+     "1": 246
+    }
+   },
+   {
+    "name": "effect",
+    "comment": "装置功能",
+    "sql_type": "VARCHAR(256)",
+    "null_ratio": 0.599,
+    "documented": true
+   },
+   {
+    "name": "auto_control",
+    "comment": "自动化控制方式",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.888,
+    "documented": true,
+    "values": {
+     "1": 155,
+     "0": 39,
+     "2": 29,
+     "3": 2
+    }
+   },
+   {
+    "name": "description",
+    "comment": "生产工艺和存储情况介绍",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.944,
+    "documented": true
+   },
+   {
+    "name": "dept_code",
+    "comment": "所属机构",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.949,
+    "documented": true
+   },
+   {
+    "name": "poi_id",
+    "comment": "关联设施主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "poi_type",
+    "comment": "关联设施类型",
+    "sql_type": "BIGINT",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "equip_code",
+    "comment": "设备编码 省同步信息",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.421,
+    "documented": true
+   },
+   {
+    "name": "cuser_id",
+    "comment": "创建人 ID",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "ctime",
+    "comment": "",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "uuser_id",
+    "comment": "更新人 ID",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "utime",
+    "comment": "",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "delete_status",
+    "comment": "是否删除 0：未删除 1：已删除",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 1374,
+     "0": 638
+    }
+   },
+   {
+    "name": "sort_id",
+    "comment": "序号",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.969,
+    "documented": true,
+    "values": {
+     "0": 62
+    }
+   },
+   {
+    "name": "device_categories",
+    "comment": "装置类别",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.649,
+    "documented": true,
+    "values": {
+     "106111": 382,
+     "106114": 162,
+     "106113": 111,
+     "106112": 51
+    }
+   },
+   {
+    "name": "install_sis_status",
+    "comment": "是否装备安全仪表系统",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.051,
+    "documented": true,
+    "values": {
+     "0": 1335,
+     "1": 575
+    }
+   },
+   {
+    "name": "station_operate_people_num",
+    "comment": "岗位操作人数",
+    "sql_type": "INT",
+    "null_ratio": 0.676,
+    "documented": true
+   },
+   {
+    "name": "special_license_people_num",
+    "comment": "特种作业证人数",
+    "sql_type": "INT",
+    "null_ratio": 0.676,
+    "documented": true
+   },
+   {
+    "name": "safe_control_measure",
+    "comment": "安全控制措施",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.678,
+    "documented": true
+   },
+   {
+    "name": "prodcell_id",
+    "comment": "生产单元区域标识",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.825,
+    "documented": true
+   }
+  ]
+ },
+ "base_t_enterprise_draft": {
+  "cn": "企业基本信息表",
+  "description": "企业基础信息数据表用于储存全市企业的核心基础信息，包括企业名称、所属地市、行政区划名归属等信息。",
+  "rows": 264,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键 ID",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "enterprise_name",
+    "comment": "企业名称",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "short_name",
+    "comment": "企业简称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.254,
+    "documented": true
+   },
+   {
+    "name": "addr",
+    "comment": "生产经营地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.08,
+    "documented": true
+   },
+   {
+    "name": "establish_time",
+    "comment": "成立日期",
+    "sql_type": "DATE",
+    "null_ratio": 0.034,
+    "documented": true
+   },
+   {
+    "name": "business_scope",
+    "comment": "经营范围",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.572,
+    "documented": true
+   },
+   {
+    "name": "area_covered",
+    "comment": "占地面积",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.508,
+    "documented": true
+   },
+   {
+    "name": "area_covered_unit",
+    "comment": "占地面积单位【默认平方米/㎡】",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.015,
+    "documented": true,
+    "values": {
+     "㎡": 260
+    }
+   },
+   {
+    "name": "employee_num",
+    "comment": "职工人数",
+    "sql_type": "INT",
+    "null_ratio": 0.038,
+    "documented": true
+   },
+   {
+    "name": "registered_capital",
+    "comment": "注册资本",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.451,
+    "documented": true
+   },
+   {
+    "name": "automation_control_system_status",
+    "comment": "是否有自动化控制系统 0：否1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "attachment_path",
+    "comment": "附件",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "preset_data_status",
+    "comment": "是否预置数据 0：否1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.515,
+    "documented": true,
+    "values": {
+     "0": 128
+    }
+   },
+   {
+    "name": "parent_enterprise_id",
+    "comment": "父级企业id",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.75,
+    "documented": true,
+    "values": {
+     "0": 66
+    }
+   },
+   {
+    "name": "danger_filing_no",
+    "comment": "重大危险源备案编号",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "emergency_plan_filing_no",
+    "comment": "应急预案备案号",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "chemical_registration_number",
+    "comment": "危险品登记号",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.583,
+    "documented": true
+   },
+   {
+    "name": "risk_rating_code",
+    "comment": "风险等级编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.595,
+    "documented": true,
+    "values": {
+     "102312": 55,
+     "102311": 35,
+     "102313": 14,
+     "102314": 3
+    }
+   },
+   {
+    "name": "enterprise_type_code",
+    "comment": "经济类型编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.277,
+    "documented": true,
+    "values": {
+     "101015": 128,
+     "101016": 20,
+     "101017": 19,
+     "101011": 9,
+     "101033": 5,
+     "101031": 3,
+     "101023": 3,
+     "101012": 1,
+     "101020": 1,
+     "101099": 1,
+     "101021": 1
+    }
+   },
+   {
+    "name": "environment_code",
+    "comment": "周边环境编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.458,
+    "documented": true,
+    "values": {
+     "100611": 134,
+     "100613": 4,
+     "100614": 3,
+     "100612": 2
+    }
+   },
+   {
+    "name": "enterprise_category_code",
+    "comment": "企业类别编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.023,
+    "documented": true,
+    "values": {
+     "100516": 96,
+     "100511": 72,
+     "100514": 63,
+     "100513": 11,
+     "03": 7,
+     "02": 6,
+     "100515": 3
+    }
+   },
+   {
+    "name": "enterprise_nature_code",
+    "comment": "企业性质编码，，其中编码对应企业类型如下： 100711：危化品生产 100712：危化品经营 100713：危化品使用 100714：危化品存储 100715：化工类 100716：医药类",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.288,
+    "documented": true,
+    "values": {
+     "100712": 86,
+     "100711": 47,
+     "100715": 38,
+     "100716": 9,
+     "100713": 8
+    }
+   },
+   {
+    "name": "industry_category_code",
+    "comment": "重点监管行业编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.284,
+    "documented": true,
+    "values": {
+     "101857": 59,
+     "101851": 47,
+     "101850": 29,
+     "101852": 22,
+     "101855": 15,
+     "101853": 13,
+     "101854": 4
+    }
+   },
+   {
+    "name": "enterprise_size_code",
+    "comment": "企业规模编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.087,
+    "documented": true,
+    "values": {
+     "100813": 130,
+     "100814": 75,
+     "100812": 32,
+     "100811": 4
+    }
+   },
+   {
+    "name": "management_state_code",
+    "comment": "企业经营状态编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.288,
+    "documented": true,
+    "values": {
+     "105511": 182,
+     "105512": 6
+    }
+   },
+   {
+    "name": "industry_category_big_code",
+    "comment": "行业门类编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.345,
+    "documented": true
+   },
+   {
+    "name": "enterprise_url",
+    "comment": "企业网址",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.86,
+    "documented": true
+   },
+   {
+    "name": "district",
+    "comment": "行政区划",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.011,
+    "documented": true
+   },
+   {
+    "name": "addr_business_registration",
+    "comment": "工商注册地址",
+    "sql_type": "VARCHAR(256)",
+    "null_ratio": 0.027,
+    "documented": true
+   },
+   {
+    "name": "post_code",
+    "comment": "邮政编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.364,
+    "documented": true
+   },
+   {
+    "name": "addr_province",
+    "comment": "所在省",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "addr_city",
+    "comment": "所在市",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "addr_county",
+    "comment": "所在县（市、区）",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.277,
+    "documented": true,
+    "values": {
+     "321012": 71,
+     "321081": 54,
+     "321084": 32,
+     "321003": 14,
+     "321023": 11,
+     "321002": 5,
+     "321000": 4
+    }
+   },
+   {
+    "name": "addr_township",
+    "comment": "所在乡镇（街道）",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.295,
+    "documented": true
+   },
+   {
+    "name": "addr_village",
+    "comment": "所在村（社区）",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.295,
+    "documented": true
+   },
+   {
+    "name": "in_park_status",
+    "comment": "是否在化工园区内0:否1:是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.008,
+    "documented": true,
+    "values": {
+     "0": 188,
+     "1": 74
+    }
+   },
+   {
+    "name": "ctime",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "utime",
+    "comment": "更新时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_status",
+    "comment": "是否删除【0:未删除，1:已删除】",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 163,
+     "1": 101
+    }
+   },
+   {
+    "name": "sort_id",
+    "comment": "序号",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.705,
+    "documented": true,
+    "values": {
+     "0": 78
+    }
+   },
+   {
+    "name": "check_status",
+    "comment": "审核状态【0:草稿，1:提交，2:审批通过，3:审批不通过】",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 243,
+     "0": 15,
+     "3": 3,
+     "1": 3
+    }
+   },
+   {
+    "name": "park_part",
+    "comment": "园区分区 0：东区 1：西区",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.951,
+    "documented": true,
+    "values": {
+     "0": 8,
+     "1": 5
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "经度 省同步信息",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.712,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "纬度 省同步信息",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.708,
+    "documented": true
+   },
+   {
+    "name": "income",
+    "comment": "收入",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.595,
+    "documented": true
+   },
+   {
+    "name": "admin_sub_code",
+    "comment": "行政隶属关系",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.837,
+    "documented": true,
+    "values": {
+     "E0604": 18,
+     "E060502": 8,
+     "E0603": 8,
+     "E0699": 3,
+     "E060602": 2,
+     "E060503": 2,
+     "E060501": 1,
+     "E0605": 1
+    }
+   },
+   {
+    "name": "supervise_level",
+    "comment": "监管层级",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.792,
+    "documented": true,
+    "values": {
+     "H1103": 40,
+     "H1102": 9,
+     "H1104": 6
+    }
+   }
+  ]
+ },
+ "base_t_warehouse_draft": {
+  "cn": "仓库基本信息表",
+  "description": "仓库信息表存储了所有企业仓库的信息，包含仓库名称、仓库用途、所在区域、设计容量、竣工时间、是否使用等信息。",
+  "rows": 348,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "danger_id",
+    "comment": "所属危险源ID 关联 base_t_danger 表主键",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.879,
+    "documented": true,
+    "values": {
+     "312931953248567296": 13,
+     "704922690250604544": 8,
+     "312931939155705856": 6,
+     "704922716737634304": 6,
+     "312931945233252352": 5,
+     "312931960043339776": 1,
+     "165345361169219588": 1,
+     "312931935838011392": 1,
+     "312931955953893377": 1
+    }
+   },
+   {
+    "name": "warehouse_no",
+    "comment": "仓库编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.017,
+    "documented": true
+   },
+   {
+    "name": "warehouse_name",
+    "comment": "仓库名称",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "fire_hazard_code",
+    "comment": "火灾危险性编码,其中编码101311-101315分别代表甲级、乙级、丙级、丁级、戊级仓库",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.003,
+    "documented": true,
+    "values": {
+     "101313": 125,
+     "101311": 116,
+     "101312": 69,
+     "101314": 27,
+     "101315": 10
+    }
+   },
+   {
+    "name": "region",
+    "comment": "所在区域",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.661,
+    "documented": true
+   },
+   {
+    "name": "floor_num",
+    "comment": "层数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.443,
+    "documented": true,
+    "values": {
+     "1": 189,
+     "2": 4,
+     "11": 1
+    }
+   },
+   {
+    "name": "warehouse_structure_code",
+    "comment": "仓库结构",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.374,
+    "documented": true,
+    "values": {
+     "103511": 112,
+     "103514": 103,
+     "钢混结构": 1,
+     "103512": 1,
+     "2": 1
+    }
+   },
+   {
+    "name": "area_covered",
+    "comment": "占地面积",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.006,
+    "documented": true
+   },
+   {
+    "name": "area_covered_unit",
+    "comment": "占地面积单位",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.917,
+    "documented": true,
+    "values": {
+     "㎡": 18,
+     "m3": 11
+    }
+   },
+   {
+    "name": "production_date",
+    "comment": "投产日期",
+    "sql_type": "DATE",
+    "null_ratio": 0.014,
+    "documented": true
+   },
+   {
+    "name": "risk_rating_code",
+    "comment": "风险等级编码",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.773,
+    "documented": true,
+    "values": {
+     "102312": 37,
+     "102311": 32,
+     "102313": 7,
+     "102314": 3
+    }
+   },
+   {
+    "name": "use_type_code",
+    "comment": "仓库使用类型编码,其中编码105611-105614分别代表危化品、普通、存储、剧毒仓库",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.129,
+    "documented": true,
+    "values": {
+     "105611": 147,
+     "105612": 88,
+     "105613": 56,
+     "105614": 12
+    }
+   },
+   {
+    "name": "running_status",
+    "comment": "运行状态【0:停用，1:运行】",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.003,
+    "documented": true,
+    "values": {
+     "1": 307,
+     "0": 40
+    }
+   },
+   {
+    "name": "rating_status",
+    "comment": "是否评估固有风险等级【0:否，1:是】",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.991,
+    "documented": true,
+    "values": {
+     "0": 3
+    }
+   },
+   {
+    "name": "check_status",
+    "comment": "审核状态，0:草稿 1:提交 2:审批通过 3审批不通过",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 295,
+     "0": 44,
+     "3": 6,
+     "1": 3
+    }
+   },
+   {
+    "name": "warehouse_area_id",
+    "comment": "所属库区",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.598,
+    "documented": true
+   },
+   {
+    "name": "firewall_status",
+    "comment": "有无防火墙",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.072,
+    "documented": true,
+    "values": {
+     "1": 176,
+     "0": 147
+    }
+   },
+   {
+    "name": "purpose",
+    "comment": "化学品仓库用途",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "dept_code",
+    "comment": "所属机构",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "ctime",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "utime",
+    "comment": "更新时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_status",
+    "comment": "是否删除 0：未删除1：已删除",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 273,
+     "1": 75
+    }
+   },
+   {
+    "name": "sort_id",
+    "comment": "序号",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.991,
+    "documented": true,
+    "values": {
+     "0": 3
+    }
+   },
+   {
+    "name": "fire_rating",
+    "comment": "耐火等级",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.017,
+    "documented": true,
+    "values": {
+     "2": 271,
+     "1": 57,
+     "3": 13,
+     "4": 1
+    }
+   },
+   {
+    "name": "equip_code",
+    "comment": "设备编码",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.882,
+    "documented": true
+   }
+  ]
+ },
+ "enterprise_promise": {
+  "cn": "企业安全生产责任承诺表",
+  "description": "企业安全生产责任承诺表用于储存企业进行安全承诺的信息，包含承诺内容、承诺时间等信息。",
+  "rows": 260118,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dept_code",
+    "comment": "所属机构",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "units_num",
+    "comment": "生产装置套数",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "run_num",
+    "comment": "运行装置套数",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "park_num",
+    "comment": "停产装置套数",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "process_num",
+    "comment": "重点监管工艺种类",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 244013,
+     "1": 6850,
+     "2": 3654,
+     "3": 3218,
+     "4": 1035,
+     "9": 686,
+     "8": 627,
+     "11": 6,
+     "7": 5,
+     "6": 5,
+     "5": 5,
+     "10": 5,
+     "17": 4,
+     "14": 2,
+     "501": 1,
+     "13": 1,
+     "33": 1
+    }
+   },
+   {
+    "name": "danger_num",
+    "comment": "重点监管危化品种类",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 228005,
+     "1": 10372,
+     "2": 6307,
+     "3": 3871,
+     "4": 3470,
+     "6": 2161,
+     "8": 1238,
+     "14": 1120,
+     "11": 1101,
+     "9": 1067,
+     "7": 1017,
+     "5": 220,
+     "12": 74,
+     "13": 60,
+     "10": 19,
+     "16": 8,
+     "23": 5,
+     "15": 3
+    }
+   },
+   {
+    "name": "road_work_num",
+    "comment": "断路用电数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 258893,
+     "1": 935,
+     "2": 231,
+     "3": 38,
+     "4": 11,
+     "6": 3,
+     "7": 1,
+     "25": 1,
+     "9": 1,
+     "-1": 1,
+     "-2": 1,
+     "5": 1,
+     "8": 1
+    }
+   },
+   {
+    "name": "soil_work_num",
+    "comment": "动土作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "high_work_num",
+    "comment": "高处作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "electricity_work_num",
+    "comment": "临时用电作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "lifting_work_num",
+    "comment": "吊装作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "blindplate_work_num",
+    "comment": "盲板作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "fire2_work_num",
+    "comment": "二级动火作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "fire1_work_num",
+    "comment": "一级动火作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "space_work_num",
+    "comment": "受限空间作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 254316,
+     "1": 3724,
+     "2": 1157,
+     "3": 468,
+     "4": 200,
+     "5": 94,
+     "6": 54,
+     "7": 35,
+     "8": 20,
+     "10": 9,
+     "9": 8,
+     "12": 7,
+     "14": 6,
+     "13": 5,
+     "16": 5,
+     "11": 5,
+     "15": 2,
+     "17": 2,
+     "18": 1
+    }
+   },
+   {
+    "name": "inspection_work_num",
+    "comment": "检维修作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "fires_work_num",
+    "comment": "特级动火作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "contractor",
+    "comment": "是否承包商作业，0非管控，1管控",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 218350,
+     "1": 41766,
+     "2": 2
+    }
+   },
+   {
+    "name": "trial_production",
+    "comment": "是否处于试生产期，0否，1是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 256085,
+     "1": 4033
+    }
+   },
+   {
+    "name": "open_parking",
+    "comment": "是否处于开停车状态，0：否开停车，1：是开车",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 251031,
+     "1": 9087
+    }
+   },
+   {
+    "name": "is_launch",
+    "comment": "是否处于开展中，0否，1是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 159078,
+     "1": 101040
+    }
+   },
+   {
+    "name": "has_hazards",
+    "comment": "有无重大隐患，0否，1是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 259964,
+     "1": 154
+    }
+   },
+   {
+    "name": "risk_grade",
+    "comment": "风险级别 0未填报 4低风险 3一般风险 2较大风险 1重大风险",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "4": 189044,
+     "3": 43044,
+     "0": 18012,
+     "2": 9703,
+     "1": 315
+    }
+   },
+   {
+    "name": "create_date",
+    "comment": "承诺日期",
+    "sql_type": "DATE",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "承诺时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "promise_notice",
+    "comment": "承诺公告",
+    "sql_type": "TEXT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "status",
+    "comment": "承诺状态 0待承诺 1已承诺 2同步省平台成功 3同步失败",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 245775,
+     "2": 10776,
+     "3": 3567
+    }
+   },
+   {
+    "name": "backflow_num",
+    "comment": "倒灌作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260114,
+     "1": 1,
+     "24": 1,
+     "2": 1,
+     "6": 1
+    }
+   },
+   {
+    "name": "cleanup_num",
+    "comment": "清灌作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260113,
+     "1": 2,
+     "20": 1,
+     "13": 1,
+     "6": 1
+    }
+   },
+   {
+    "name": "cut_water_num",
+    "comment": "切水作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260118
+    }
+   },
+   {
+    "name": "change_num",
+    "comment": "变更作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260093,
+     "1": 19,
+     "4": 3,
+     "10": 2,
+     "8": 1
+    }
+   },
+   {
+    "name": "trial_production_num",
+    "comment": "试生产数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 256588,
+     "1": 1944,
+     "2": 967,
+     "4": 224,
+     "5": 120,
+     "3": 90,
+     "7": 80,
+     "8": 74,
+     "9": 19,
+     "20": 3,
+     "6": 2,
+     "12": 1,
+     "13": 1,
+     "10": 1,
+     "33": 1,
+     "30": 1,
+     "14": 1,
+     "43": 1
+    }
+   },
+   {
+    "name": "contractor_num",
+    "comment": "承包商作业数量",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.003,
+    "documented": true
+   },
+   {
+    "name": "work_number",
+    "comment": "开车装置数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260118
+    }
+   },
+   {
+    "name": "not_work_number",
+    "comment": "停车装置数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260118
+    }
+   },
+   {
+    "name": "overhaul_number",
+    "comment": "检维修套数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 258676,
+     "1": 565,
+     "3": 378,
+     "2": 362,
+     "4": 76,
+     "5": 34,
+     "7": 20,
+     "6": 2,
+     "-8": 1,
+     "35": 1,
+     "9": 1,
+     "19": 1,
+     "20": 1
+    }
+   },
+   {
+    "name": "great_hidden_danger",
+    "comment": "昨日自查重大隐患数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260105,
+     "1": 6,
+     "-1": 3,
+     "3": 2,
+     "5": 1,
+     "2": 1
+    }
+   },
+   {
+    "name": "general_hidden_danger",
+    "comment": "昨日自查一般隐患数",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "supervise_inspect",
+    "comment": "昨日是否有监管自查【0：否；1：是】",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 259734,
+     "1": 384
+    }
+   },
+   {
+    "name": "inspect_level",
+    "comment": "检查组层级【1：省；2：市；3：区县；4：园区】",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.425,
+    "documented": true,
+    "values": {
+     "0": 131062,
+     "1": 18003,
+     "3": 205,
+     "4": 104,
+     "2": 104
+    }
+   },
+   {
+    "name": "inspect_person_num",
+    "comment": "检查组人数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 259211,
+     "18": 480,
+     "2": 97,
+     "3": 88,
+     "4": 61,
+     "1": 56,
+     "5": 40,
+     "6": 25,
+     "7": 22,
+     "10": 14,
+     "8": 9,
+     "15": 3,
+     "9": 3,
+     "12": 3,
+     "11": 2,
+     "22": 1,
+     "20": 1,
+     "16": 1,
+     "-1": 1
+    }
+   },
+   {
+    "name": "inspect_great_hidden_danger",
+    "comment": "检查出重大隐患数",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260095,
+     "-2": 7,
+     "-1": 6,
+     "2": 4,
+     "8": 2,
+     "-3": 2,
+     "4": 1,
+     "18": 1
+    }
+   },
+   {
+    "name": "inspect_general_hidden_danger",
+    "comment": "检查出一般隐患数",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "safety_director_check_time",
+    "comment": "安全总监核实时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.668,
+    "documented": true
+   },
+   {
+    "name": "file_name",
+    "comment": "签名文件名称",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.668,
+    "documented": true
+   },
+   {
+    "name": "file_id",
+    "comment": "签名文件id",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.668,
+    "documented": true
+   },
+   {
+    "name": "pt_fire_number",
+    "comment": "动火作业",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "data_id",
+    "comment": "企业上传数据的id",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.668,
+    "documented": true
+   },
+   {
+    "name": "is_active",
+    "comment": "是否有效 1.有效 0.无效",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.931,
+    "documented": true,
+    "values": {
+     "1": 17970,
+     "0": 3
+    }
+   },
+   {
+    "name": "delete_status",
+    "comment": "是否删除 0：未删除1：已删除",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 260115,
+     "1": 3
+    }
+   }
+  ]
+ },
+ "sys_trouble": {
+  "cn": "企业隐患治理表",
+  "description": "企业隐患治理表用于存储企业安全生产过程中隐患治理的相关信息，包含隐患基础信息（如隐患名称、隐患等级、隐患描述等），以及其他相关信息（如企业编码、是否删除等）。",
+  "rows": 10361,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "plan_records_id",
+    "comment": "隐患排查计划记录 id",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "-1": 10361
+    }
+   },
+   {
+    "name": "plan_item_id",
+    "comment": "隐患排查计划项 ID",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "-1": 10158,
+     "140": 199,
+     "6": 2,
+     "1": 1,
+     "7": 1
+    }
+   },
+   {
+    "name": "name",
+    "comment": "隐患名称",
+    "sql_type": "VARCHAR(1000)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "trouble_level",
+    "comment": "隐患等级，其中 1：一般隐患 2：重大隐患",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 10338,
+     "2": 23
+    }
+   },
+   {
+    "name": "poi_id",
+    "comment": "隐患位置 ID",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.995,
+    "documented": true
+   },
+   {
+    "name": "poi_type",
+    "comment": "隐患位置类型",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.995,
+    "documented": true,
+    "values": {
+     "13": 27,
+     "16": 25,
+     "15": 2
+    }
+   },
+   {
+    "name": "discovery_id",
+    "comment": "隐患发现方式 ID",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.073,
+    "documented": true,
+    "values": {
+     "5": 8629,
+     "1": 538,
+     "4": 382,
+     "2": 47,
+     "3": 12
+    }
+   },
+   {
+    "name": "classify_id",
+    "comment": "隐患类型",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "16": 6216,
+     "1": 1670,
+     "15": 983,
+     "14": 302,
+     "2": 277,
+     "65": 199,
+     "8": 186,
+     "7": 143,
+     "9": 111,
+     "3": 96,
+     "4": 80,
+     "5": 58,
+     "13": 28,
+     "10": 6,
+     "12": 3,
+     "6": 2,
+     "11": 1
+    }
+   },
+   {
+    "name": "gist",
+    "comment": "检查依据",
+    "sql_type": "VARCHAR(500)",
+    "null_ratio": 0.961,
+    "documented": true
+   },
+   {
+    "name": "description",
+    "comment": "隐患描述",
+    "sql_type": "VARCHAR(1000)",
+    "null_ratio": 0.003,
+    "documented": true
+   },
+   {
+    "name": "suggest",
+    "comment": "整改建议",
+    "sql_type": "VARCHAR(1000)",
+    "null_ratio": 0.899,
+    "documented": true
+   },
+   {
+    "name": "dispose",
+    "comment": "是否现场整改 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 10361
+    }
+   },
+   {
+    "name": "discover_date",
+    "comment": "发现日期",
+    "sql_type": "DATE",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "leader",
+    "comment": "隐患负责人 ID",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.952,
+    "documented": false
+   },
+   {
+    "name": "dispose_status",
+    "comment": "整改状态",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "5": 10233,
+     "2": 118,
+     "4": 6,
+     "1": 3,
+     "6": 1
+    }
+   },
+   {
+    "name": "stage",
+    "comment": "隐患阶段",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.952,
+    "documented": true,
+    "values": {
+     "5": 484,
+     "2": 9,
+     "1": 5,
+     "6": 1
+    }
+   },
+   {
+    "name": "supervise_status",
+    "comment": "是否督办 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.999,
+    "documented": true,
+    "values": {
+     "1": 7
+    }
+   },
+   {
+    "name": "commit_date",
+    "comment": "提交日期",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.952,
+    "documented": true
+   },
+   {
+    "name": "delete_status",
+    "comment": "是否删除 0：未删除 1：已删除",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 10206,
+     "1": 155
+    }
+   },
+   {
+    "name": "sort_id",
+    "comment": "序号",
+    "sql_type": "INT",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "plan_id",
+    "comment": "隐患排查计划 id",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.968,
+    "documented": true,
+    "values": {
+     "342518658221735936": 209,
+     "342512722845368320": 62,
+     "342510563114352640": 30,
+     "342511423898779648": 22,
+     "342514119661846528": 8,
+     "187831524836507648": 2,
+     "187831903536021504": 1,
+     "197340684175278080": 1
+    }
+   },
+   {
+    "name": "trouble_shooting_task_record_id",
+    "comment": "隐患排查任务 id",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.299,
+    "documented": true
+   },
+   {
+    "name": "trouble_source",
+    "comment": "隐患来源 日常排查：1; 综合性排查：2; 专业性排查：3; 季节性排查：4; 重点时段及节假日前排查：5; 事故类比排查：6; 复产复工前排查：7; 外聘专家诊断式排查：8。管控措施失效：9 其他：10",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "9": 4794,
+     "10": 1610,
+     "3": 1574,
+     "1": 1358,
+     "2": 589,
+     "0": 410,
+     "8": 12,
+     "5": 7,
+     "4": 5,
+     "6": 2
+    }
+   },
+   {
+    "name": "trouble_type",
+    "comment": "隐患类型 安全：1 工艺：2 电气：3 仪表：4 消防：5 总图：6 设备：7 其他：8",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 2461,
+     "8": 2183,
+     "7": 1997,
+     "2": 1089,
+     "4": 899,
+     "3": 716,
+     "5": 433,
+     "0": 410,
+     "6": 173
+    }
+   },
+   {
+    "name": "external_id",
+    "comment": "外部 id--uuid",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.048,
+    "documented": true
+   },
+   {
+    "name": "hazard_code",
+    "comment": "风险分析对象编码",
+    "sql_type": "VARCHAR(36)",
+    "null_ratio": 0.729,
+    "documented": true
+   }
+  ]
+ },
+ "t_dhzy": {
+  "cn": "动火作业",
+  "description": "动火作业数据表用于存储企业开展动火作业的信息，包含作业申请时间 、作业内容、作业单位类型、计划开始时间、计划结束时间、风险预防措施、防火用品等信息。",
+  "rows": 26927,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 19565,
+     "1": 7362
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.568,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zywz",
+    "comment": "作业位置",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dhzyjb",
+    "comment": "动火作业级别 1：特级2：一级3：二级",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 14940,
+     "3": 9319,
+     "1": 2668
+    }
+   },
+   {
+    "name": "dhfs",
+    "comment": "动火方式",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyryxx",
+    "comment": "若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。姓名:身份证号。关联多个时英文逗号隔开。",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.044,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 20854,
+     "1": 6073
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.039,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.05,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.26,
+    "documented": true,
+    "values": {
+     "1": 11741,
+     "0": 8180
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.437,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 24936,
+     "1": 1561,
+     "2": 430
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 24719,
+     "1": 2208
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.45,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.45,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.527,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.99,
+    "documented": true,
+    "values": {
+     "0": 261,
+     "1": 3
+    }
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.944,
+    "documented": true
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.784,
+    "documented": true
+   },
+   {
+    "name": "jhrgw",
+    "comment": "监护人岗位",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.698,
+    "documented": true
+   },
+   {
+    "name": "jhrzjbh",
+    "comment": "监护人证件编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.476,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true,
+    "values": {
+     "http://121.36.134.50:28080/rec/DH20241030001.flv": 1
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.971,
+    "documented": true
+   }
+  ]
+ },
+ "t_dlzy": {
+  "cn": "断路作业",
+  "description": "断路作业数据表用于存储企业开展动火作业的信息，包含作业申请时间 、作业内容、作业单位类型、作业实施开始时间、作业实施结束时间、风险辨识等信息。",
+  "rows": 1029,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 560,
+     "0": 469
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.431,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dlyy",
+    "comment": "断路原因",
+    "sql_type": "VARCHAR(500)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "xgdwbm",
+    "comment": "涉及相关单位（部门）",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 743,
+     "1": 286
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.031,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.058,
+    "documented": true
+   },
+   {
+    "name": "dlddsyt",
+    "comment": "断路地段示意图 附件",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.758,
+    "documented": true
+   },
+   {
+    "name": "zyfwFs",
+    "comment": "相关说明",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "bzsj",
+    "comment": "编制时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.052,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.005,
+    "documented": true,
+    "values": {
+     "1": 541,
+     "0": 483
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(512)",
+    "null_ratio": 0.157,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(256)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 945,
+     "1": 54,
+     "2": 30
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 808,
+     "1": 221
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.072,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.072,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.397,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.948,
+    "documented": true,
+    "values": {
+     "无": 19,
+     "1.严格执行作业票审批制度；2.对照落实作业安全措施；3.作业人员按照要求佩戴劳动防护用品。": 16,
+     "物体打击: (1)、操作人员必须进行安全培训，按要求正确使用安全防护用品，进入作业现场不得违章指挥、违章操作;(2)、在同一垂直面上下交叉作业时，必须设置安全隔离层或安全网，并保证防砸措施有效。高处作业上下传递物件时禁止抛掷，使用溜槽或起重机械运送时，下方操作人员必须远离危险区域;　(3)、高处作业人员所使用的工具或切剥下来的废料，必须放进工具袋或采取防坠落措施，严禁到处乱放，以防掉下砸人或崩起伤人;(4)、高处作业临时使用的材料必须放置整齐稳固，且放置位置安全可靠，所有有坠落可能的物件，应先行撤除或加以固定;(5)、作业现场临边、临空及所有可能导致物件坠落的洞口都应采取防护措施;(6)、起吊重物时，所采用的索具、索绳等应符合安全规范的技术要求，不得提升悬挂不稳的重物，起吊零散物料或异形构件时必须用容器集装或钢丝绳捆绑牢固，确认无误后方可指挥起升，防止物料散落伤人;(7)、加强设备点巡检工作，及时消除设备故障，以防器具部件飞出伤人。\n车辆伤害: (1)、行人与车辆必须严格遵守交通规则，不争道抢行，违章超车;(2)、厂内机动车辆，必须由厂交通安全管理部门核发号牌和行驶证，车辆必须按厂内车辆交通监理部门规定的时间接受检验，仅是限于厂内行驶。逾期未经检验的车辆，不能行驶。同时须办理厂内机动车辆驾驶证，没有厂内机动车辆驾驶证，任何人不准私自驾驶厂内机动车辆;(3)、驾驶员应及时掌握天气、道路与车辆状况，集中精力安全行驶;(4)、行人看见机动车辆或听到鸣笛声响，必须及时避让，不准明知车辆驶过来而不避让，也不准为了躲避尘土(刮风天)、泥水(雨后)，突然从路的一侧跑到另一侧;(5)、进料口上料人员，必须站在安全位置上指挥车辆上料，机动车辆没有停稳前，不准靠近车辆。冬季生产时，必须与机动车辆保持一定的安全距离，不准离车辆过近，防止路滑导致意外事故发生;(6)、行人与车辆必须遵守道口安全规定，不准抢越道口，道口堵车时。": 3,
+     "物体打击: (1)、正确穿戴劳动防护用品、保持安全距离，规范操作。\n车辆伤害: (1)、现场设置警戒区域和车辆导向标识，或设专人引导车辆。": 1,
+     "物体打击: (1)、操作人员必须进行安全培训，按要求正确使用安全防护用品，进入作业现场不得违章指挥、违章操作;(2)、在同一垂直面上下交叉作业时，必须设置安全隔离层或安全网，并保证防砸措施有效。高处作业上下传递物件时禁止抛掷，使用溜槽或起重机械运送时，下方操作人员必须远离危险区域;　(3)、高处作业人员所使用的工具或切剥下来的废料，必须放进工具袋或采取防坠落措施，严禁到处乱放，以防掉下砸人或崩起伤人;(4)、高处作业临时使用的材料必须放置整齐稳固，且放置位置安全可靠，所有有坠落可能的物件，应先行撤除或加以固定;(5)、作业现场临边、临空及所有可能导致物件坠落的洞口都应采取防护措施;(6)、起吊重物时，所采用的索具、索绳等应符合安全规范的技术要求，不得提升悬挂不稳的重物，起吊零散物料或异形构件时必须用容器集装或钢丝绳捆绑牢固，确认无误后方可指挥起升，防止物料散落伤人;(7)、加强设备点巡检工作，及时消除设备故障，以防器具部件飞出伤人。机械伤害: (1)、在选择机械设备时，一定要选择有资质的正规厂商生产的机械设备，防护罩、保险、限位、信号等装置齐全，设备本身质量达到安全状态;(2)、专用设备必须配备专用的工具，设备设施上的安全附件有缺陷时，一定应及时处理，处理不了的要及时更换设备;(3)、加强对设备的使用、维护、保养、检查等工作，建立完善点巡检工作制，及早发现设备隐患并迅速处理，使机械设备不带病作业;(4)、以制度为切入点，规范员工操作行为，进一步完善规章制度和安全技术操作规程，杜绝违章指挥和违章操作的行为。狠抓安全生产知识和安全操作技能培训工作，提高员工的自我保护意识;(5)、积极改善员工的生产作业环境，设备的改造应充分考虑到操作空间与周围环境，必须能够保证员工安全操作的需要。": 1,
+     "物体打击: 机械伤害: 车辆伤害:": 1,
+     "物体打击: (1)、1、操作人员必须进行安全培训，按要求正确使用安全防护用品，进入作业现场禁止违章指挥、违章操作；\n2、在同一垂直面上下交叉作业时，必须设置安全隔离层或安全网，并保证防砸措施有效；高处作业上下传递物件时禁止抛掷；使用溜槽或起重机械运送时，下方操作人员必须远离危险区域；\n3、高处作业人员所使用的工具或切剥下来的废料，必须放进工具袋或采取防坠落措施，严禁到处乱放，以防掉下砸人或崩起伤人；\n 4、高处作业临时使用的材料必须放置整齐稳固，且放置位置安全可靠，所有有坠落可能的物件，应先行撤除或加以固定；\n5、作业现场临边、临空及所有可能导致物件坠落的洞口都应采取防护措施；\n6、起吊重物时，所采用的索具、索绳等应符合安全规范的技术要求，不得提升悬挂不稳的重物，起吊零散物料或异形构件时必须用容器集装或钢丝绳捆绑牢固，确认无误后方可指挥起升，防止物料散落伤人；\n7、加强设备点巡检工作，及时消除设备故障，防止器具部件飞出伤人；\n8、其它有效的防范措施等。（各种平台须按标准保证档板完好，在检修平台上作业时，根据实际情况可加高档板，提高防止物件坠落能力。）\n机械伤害: (1)、1、在选择机械设备时，应选择有资质的正规厂商生产的机械设备，防护罩、保险、限位、信号等装置齐全，设备本身质量达到安全状态；\n2、专用设备必须配备专用的工具，设备设施上的安全附件有缺陷时，一定应及时处理，处理不了的要及时更换设备；\n3、加强对设备的使用、维护、保养、检查等工作，建立完善点巡检工作制，及早发现设备隐患并迅速处理，使机械设备不能带病作业；\n4、以制度为切入点，规范员工操作行为，进一步完善规章制度和安全技术操作规程，杜绝违章指挥和违章操作的行为；狠抓安全生产知识和安全操作技能的培训工作，提高员工的自我保护意识；\n5、积极改善员工的生产作业环境，设备的改造应充分考虑到操作空间与周围环境，必须能够保证员工安全操作的需要；\n6、其它有效的防范措施等。\n坍塌:": 1,
+     "物体打击: (1)、正确穿戴劳动防护用品、保持安全距离，规范操作。\n机械伤害: (1)、正确穿戴劳动防护用品、保持安全距离，规范操作。": 1,
+     "机械伤害: (1)、在选择机械设备时，一定要选择有资质的正规厂商生产的机械设备，防护罩、保险、限位、信号等装置齐全，设备本身质量达到安全状态;(2)、专用设备必须配备专用的工具，设备设施上的安全附件有缺陷时，一定应及时处理，处理不了的要及时更换设备;(3)、加强对设备的使用、维护、保养、检查等工作，建立完善点巡检工作制，及早发现设备隐患并迅速处理，使机械设备不带病作业;(4)、以制度为切入点，规范员工操作行为，进一步完善规章制度和安全技术操作规程，杜绝违章指挥和违章操作的行为。狠抓安全生产知识和安全操作技能培训工作，提高员工的自我保护意识;(5)、积极改善员工的生产作业环境，设备的改造应充分考虑到操作空间与周围环境，必须能够保证员工安全操作的需要。": 1,
+     "风险预防措施": 1,
+     "设置作业区域安全围栏,作业区域属地管理人员及现场操作人员知晓作业风险和控制措施,消防通道畅通，无堵塞,作业环境光线符合安全作业标准": 1,
+     "进行作业前培训": 1,
+     "物体打击: (1)、操作人员必须进行安全培训，按要求正确使用安全防护用品，进入作业现场不得违章指挥、违章操作;(2)、在同一垂直面上下交叉作业时，必须设置安全隔离层或安全网，并保证防砸措施有效。高处作业上下传递物件时禁止抛掷，使用溜槽或起重机械运送时，下方操作人员必须远离危险区域;　(3)、高处作业人员所使用的工具或切剥下来的废料，必须放进工具袋或采取防坠落措施，严禁到处乱放，以防掉下砸人或崩起伤人;(4)、高处作业临时使用的材料必须放置整齐稳固，且放置位置安全可靠，所有有坠落可能的物件，应先行撤除或加以固定;(5)、作业现场临边、临空及所有可能导致物件坠落的洞口都应采取防护措施;(6)、起吊重物时，所采用的索具、索绳等应符合安全规范的技术要求，不得提升悬挂不稳的重物，起吊零散物料或异形构件时必须用容器集装或钢丝绳捆绑牢固，确认无误后方可指挥起升，防止物料散落伤人;(7)、加强设备点巡检工作，及时消除设备故障，以防器具部件飞出伤人。": 1,
+     "机械伤害: 火灾: 其他爆炸:": 1,
+     "高处坠落: (1)、高处作业人员的身体条件必须符合安全要求，不准患有高血压病、心脏病、等不适合高处作业的人员从事高处作业;对从事高处作业人员必须坚持开展经常性安全宣传教育和安全技术培训，没经过培训和特殊教育的人员不准进行高处作业。(2)、高处作业人员的个人着装必须符合安全要求，根据作业性质配备安全帽、安全带和有关劳动保护用品，2米以上高处作业必须按标准系好安全带，安全带使用前必须检查，并要做到高挂低用。(3)、高处作业时必须落实使用检查制度，各检修口、上料平台口等洞口必须设有牢固、有效的安全防护设施(盖板、围栏、安全网)，并悬挂醒目的警示标志，检查中发现问题必须及时处理。(4)、高处作业前，必须检查脚踏物是否安全可靠，脚踏物是否有足够的承重能力，已部分腐烂的跳板、等不准当踏脚板使用。(5)、高处作业必须遵守作业标准，不准攀爬脚手架或乘运料井字架吊篮上下，也不准从高处跳上跳下。(6)、室外高处作业必须在晴好天气下进行，不准在六级强风或大雨、雪、雾天气从事露天高处作业。(7)、使用梯子作业时，单梯只许上1人操作，支设角度以60°~70°为宜，梯子下脚必须采取防滑措施，支设人字梯时，两梯夹角应保持40°，移动梯子时梯子上不准站人。": 1,
+     "措施": 1,
+     "物体打击: 机械伤害: 坍塌:": 1,
+     "物体打击: 机械伤害: 车辆伤害: 坍塌:": 1
+    }
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.791,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.981,
+    "documented": true,
+    "values": {
+     "无": 19,
+     "视频回放地址": 1
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.984,
+    "documented": true,
+    "values": {
+     "(0,0;1,1;2,2)": 14,
+     "作业坐标范围": 1,
+     "()": 1
+    }
+   }
+  ]
+ },
+ "t_dtzy": {
+  "cn": "动土作业",
+  "description": "动土作业信息表用于存储企业开展动土作业的信息，包含作业申请时间 、作业内容、作业单位类型、作业实施开始时间、作业实施结束时间、风险辨识等信息。",
+  "rows": 5308,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 3075,
+     "1": 2233
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.499,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zywz",
+    "comment": "作业位置",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyfwFs",
+    "comment": "作业范围、方式",
+    "sql_type": "VARCHAR(500)",
+    "null_ratio": 0.998,
+    "documented": true,
+    "values": {
+     "办公楼东墙至东侧围墙挖机破碎下挖1m放自来水管道": 2,
+     "后备围堰水井处动土预埋水管、动土深度1米、面积4平方": 1,
+     "作业范围：厂区东侧围墙 内容：挖土  方式：挖机开挖1.5米": 1,
+     "660压缩机房南侧到厂区东侧路面下挖1米放污水管": 1,
+     "挖机开挖放污水管，东围墙西侧花圃电控楼至北门，下挖1米": 1,
+     "东围墙西侧花圃电控楼至北门下挖一米放污水管道": 1,
+     "北围墙南侧花圃电控楼至北门下挖一米放污水管道": 1,
+     "氪氙原料汽化器至东侧围墙挖机破碎开挖1m放污水管": 1,
+     "厂区南大门西侧雨水井至雨水口总排口破碎混凝土下挖1m放雨水管": 1,
+     "现空分氮汽化器北侧4米范围内，使用挖机进行挖土，深度为80cm": 1
+    }
+   },
+   {
+    "name": "zyjt",
+    "comment": "附件id 作业简图",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.973,
+    "documented": true
+   },
+   {
+    "name": "zyryxx",
+    "comment": "若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。姓名:身份证号。关联多个时英文逗号隔开。",
+    "sql_type": "VARCHAR(1000)",
+    "null_ratio": 0.136,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 4016,
+     "1": 1292
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.025,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.036,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.105,
+    "documented": true,
+    "values": {
+     "0": 2414,
+     "1": 2337
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(500)",
+    "null_ratio": 0.379,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 4465,
+     "1": 747,
+     "2": 96
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 4911,
+     "0": 397
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.24,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.24,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.317,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 1.0,
+    "documented": true,
+    "values": {
+     "0": 1
+    }
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.988,
+    "documented": true
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.974,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true,
+    "values": {
+     "视频回放地址": 1
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.99,
+    "documented": true,
+    "values": {
+     "(0,0;1,1;2,2)": 48,
+     "(119.13189189333298,32.26034955406874;119.13202086268916,32.26034955406874;119.13202844912286,32.260240493463456;119.13188810011616,32.2602340781296;119.13189189333298,32.26034955406874;)": 1,
+     "作业坐标范围": 1,
+     "(119.1323838722277,32.25959669382941;119.13238169267441,32.25944924447212;119.13229995936086,32.25944740135344;119.13229777980564,32.25959853694428;119.1323838722277,32.25959669382941;)": 1,
+     "(119.13133956096624,32.260397198786904;119.13142392948481,32.2603982479725;119.13142392948481,32.26036817130908;119.13133997453781,32.26036852103812;119.13133956096624,32.260397198786904;)": 1
+    }
+   }
+  ]
+ },
+ "t_dzzy": {
+  "cn": "吊装作业",
+  "description": "吊装作业数据表用于存储企业开展吊装作业的信息，包含作业申请时间 、作业内容、吊具名称、作业级别、作业单位类型、计划开始时间、计划结束时间、风险预防措施等信息。",
+  "rows": 3197,
+  "primary_key": "id",
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 2046,
+     "1": 1151
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.482,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zywz",
+    "comment": "作业位置",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "djmc",
+    "comment": "吊具名称",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dwzl",
+    "comment": "吊物质量（t）",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyjb",
+    "comment": "作业级别 1：一级 2：二级 3：三级",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 2319,
+     "1": 561,
+     "2": 317
+    }
+   },
+   {
+    "name": "zyryxx",
+    "comment": "若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。姓名:身份证号。关联多个时英文逗号隔开。",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.088,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 2660,
+     "1": 537
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.012,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.02,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.253,
+    "documented": true,
+    "values": {
+     "0": 1813,
+     "1": 575
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(512)",
+    "null_ratio": 0.558,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(256)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 3028,
+     "1": 137,
+     "2": 32
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 2540,
+     "1": 657
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.415,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.415,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.549,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.939,
+    "documented": true
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.536,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.986,
+    "documented": true,
+    "values": {
+     "无": 43,
+     "视频回放地址": 1
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.954,
+    "documented": true
+   }
+  ]
+ },
+ "t_gczy": {
+  "cn": "高处作业",
+  "description": "高处作业数据表用于存储企业开展高处作业的信息，包含是否在四色图区域内、作业申请时间 、作业内容、作业高度、作业级别、作业实施开始时间、作业实施结束时间、风险辨识、风险预防措施等信息。",
+  "rows": 30509,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 18961,
+     "1": 11548
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.434,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zywz",
+    "comment": "作业位置",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zygd",
+    "comment": "作业高度（米）",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyjb",
+    "comment": "作业级别 1：一级2：二级3：三级4：四级",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 13322,
+     "2": 12486,
+     "3": 3511,
+     "4": 1190
+    }
+   },
+   {
+    "name": "zyryxx",
+    "comment": "若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。姓名:身份证号。关联多个时英文逗号隔开。",
+    "sql_type": "VARCHAR(2048)",
+    "null_ratio": 0.039,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 24589,
+     "1": 5920
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.043,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.081,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.238,
+    "documented": true,
+    "values": {
+     "0": 14892,
+     "1": 8363
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.551,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(512)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 27746,
+     "1": 1431,
+     "2": 1332
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 24817,
+     "1": 5692
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.422,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.422,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.503,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.994,
+    "documented": true,
+    "values": {
+     "0": 194,
+     "1": 1
+    }
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.949,
+    "documented": true
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.798,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.994,
+    "documented": true,
+    "values": {
+     "无": 179,
+     "视频回放地址": 1
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.964,
+    "documented": true
+   }
+  ]
+ },
+ "t_lsydzy": {
+  "cn": "临时用电",
+  "description": "临时用电数据表用于存储企业开展临时用电作业的信息，包含是否在四色图区域内、作业申请时间、作业内容、工作电压、作业实施开始时间、作业实施结束时间、风险预防措施等信息。",
+  "rows": 24945,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 16489,
+     "1": 8456
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.606,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zywz",
+    "comment": "作业位置",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "jrdYdgl",
+    "comment": "电源接入点及许可用电功率",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sbmEdgl",
+    "comment": "用电设备名称及额定功率",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "gzdy",
+    "comment": "工作电压",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyryxx",
+    "comment": "若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。姓名:身份证号。关联多个时英文逗号隔开。",
+    "sql_type": "VARCHAR(1000)",
+    "null_ratio": 0.119,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 16950,
+     "1": 7995
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.055,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.072,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.331,
+    "documented": true,
+    "values": {
+     "1": 10298,
+     "0": 6386
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.439,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(256)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 22708,
+     "1": 1610,
+     "2": 627
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 18731,
+     "1": 6214
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.394,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.394,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.601,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.984,
+    "documented": true,
+    "values": {
+     "0": 407,
+     "1": 2
+    }
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.97,
+    "documented": true
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.854,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true,
+    "values": {
+     "视频回放地址": 2
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.98,
+    "documented": true
+   }
+  ]
+ },
+ "t_mbcdzy": {
+  "cn": "盲板抽堵作业",
+  "description": "盲板抽堵作业数据表存储企业开展盲板抽堵作业的信息，包含是否在四色图区域内、作业申请时间、作业内容、管道介质、管道温度、管道压力、盲板材质、盲板规格、作业单位类型、计划开始时间、计划结束时间、盲板编号等信息。",
+  "rows": 6296,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 3752,
+     "0": 2544
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.382,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zywz",
+    "comment": "作业位置",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "gdjz",
+    "comment": "管道介质",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.007,
+    "documented": true
+   },
+   {
+    "name": "gdwd",
+    "comment": "管道温度",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.002,
+    "documented": true
+   },
+   {
+    "name": "gdyl",
+    "comment": "管道压力",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.002,
+    "documented": true
+   },
+   {
+    "name": "mbcz",
+    "comment": "盲板材质",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.003,
+    "documented": true
+   },
+   {
+    "name": "mbgg",
+    "comment": "盲板规格",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.01,
+    "documented": true
+   },
+   {
+    "name": "zyryxx",
+    "comment": "若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。姓名:身份证号。关联多个时英文逗号隔开。",
+    "sql_type": "VARCHAR(1000)",
+    "null_ratio": 0.08,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 5188,
+     "1": 1108
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.023,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.053,
+    "documented": true
+   },
+   {
+    "name": "mbwztbh",
+    "comment": "盲板位置图编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.221,
+    "documented": true
+   },
+   {
+    "name": "mbwzt",
+    "comment": "盲板位置图",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.406,
+    "documented": true
+   },
+   {
+    "name": "bzsj",
+    "comment": "编制时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.241,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.213,
+    "documented": true,
+    "values": {
+     "0": 4423,
+     "1": 534
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(500)",
+    "null_ratio": 0.391,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(256)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 5939,
+     "2": 215,
+     "1": 142
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 4205,
+     "1": 2091
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.283,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.283,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.566,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.999,
+    "documented": true,
+    "values": {
+     "0": 5
+    }
+   },
+   {
+    "name": "zylb",
+    "comment": "1：堵盲板 2：抽盲板",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "1": 4148,
+     "2": 2145,
+     "0": 3
+    }
+   },
+   {
+    "name": "mbbh",
+    "comment": "盲板编号",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 1.0,
+    "documented": true
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.976,
+    "documented": true
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.917,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.995,
+    "documented": true,
+    "values": {
+     "无": 28,
+     "视频回放地址": 2
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.983,
+    "documented": true,
+    "values": {
+     "(0,0;1,1;2,2)": 101,
+     "作业坐标范围": 2,
+     "()": 1
+    }
+   }
+  ]
+ },
+ "t_sxkjzy": {
+  "cn": "受限空间",
+  "description": "受限空间数据表用于存储企业开展受限空间作业的信息，包含作业申请时间、作业内容、受限空间内原有介质名称、作业单位类型、作业实施开始时间、作业实施结束时间等信息。",
+  "rows": 4472,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyid",
+    "comment": "作业ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sfsstqy",
+    "comment": "是否在四色图区域内 0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 2624,
+     "1": 1848
+    }
+   },
+   {
+    "name": "fssstid",
+    "comment": "风险四色图ID 当作业在四色图区域内时，此项必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.521,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sqdw",
+    "comment": "作业申请单位",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysqsj",
+    "comment": "作业申请时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(200)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zywz",
+    "comment": "作业位置",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "yyjzmc",
+    "comment": "受限空间内原有介质名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyryxx",
+    "comment": "若当前作业状态尚未涉及可为空，待后续完善后上报字段信息。姓名:身份证号。关联多个时英文逗号隔开。",
+    "sql_type": "VARCHAR(1000)",
+    "null_ratio": 0.073,
+    "documented": true
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1：内部 2：第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "2": 3639,
+     "1": 833
+    }
+   },
+   {
+    "name": "zydwmc",
+    "comment": "作业单位名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间 若当前作业状态尚未涉及可为空，待后续完善后上报字段信息",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.026,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.047,
+    "documented": true
+   },
+   {
+    "name": "sfsjqttszy",
+    "comment": "是否涉及的其他特殊作业0：否 1：是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.192,
+    "documented": true,
+    "values": {
+     "0": 1892,
+     "1": 1723
+    }
+   },
+   {
+    "name": "sjqttszyzbh",
+    "comment": "涉及的其他特殊作业安全作业证编号涉及的其他特殊作业时，填写其他作业证编号。关联多个时英文逗号隔开",
+    "sql_type": "VARCHAR(1024)",
+    "null_ratio": 0.449,
+    "documented": true
+   },
+   {
+    "name": "fxbs",
+    "comment": "风险辨识",
+    "sql_type": "VARCHAR(512)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1：作业前2：作业中3：作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "3": 4109,
+     "1": 265,
+     "2": 98
+    }
+   },
+   {
+    "name": "create_time",
+    "comment": "创建时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "delete_mark",
+    "comment": "删除标志（正常：0；已删除：1）同步的数据不可物理删除，如需删除，标志记为1",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "0": 3000,
+     "1": 1472
+    }
+   },
+   {
+    "name": "longitude",
+    "comment": "作业地点经度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.362,
+    "documented": true
+   },
+   {
+    "name": "latitude",
+    "comment": "作业地点维度 天地图坐标",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.362,
+    "documented": true
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "attachment",
+    "comment": "作业票开票信息附件 作业后必填",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.397,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.987,
+    "documented": true,
+    "values": {
+     "0": 56
+    }
+   },
+   {
+    "name": "fxyfcs",
+    "comment": "风险预防措施",
+    "sql_type": "TEXT",
+    "null_ratio": 0.945,
+    "documented": true
+   },
+   {
+    "name": "fhyp",
+    "comment": "防护用品",
+    "sql_type": "VARCHAR(50)",
+    "null_ratio": 0.751,
+    "documented": true
+   },
+   {
+    "name": "video_url",
+    "comment": "视频回放地址",
+    "sql_type": "VARCHAR(255)",
+    "null_ratio": 0.986,
+    "documented": true,
+    "values": {
+     "无": 63,
+     "视频回放地址": 1
+    }
+   },
+   {
+    "name": "zyzbfw",
+    "comment": "作业坐标范围",
+    "sql_type": "TEXT",
+    "null_ratio": 0.967,
+    "documented": true,
+    "values": {
+     "(0,0;1,1;2,2)": 145,
+     "()": 2,
+     "作业坐标范围": 1,
+     "(119.13133998035124,32.25979943820879;119.13134377356636,32.25973207685344;119.13142343110985,32.25973207685344;119.13143101754343,32.2597898151607;119.13133998035124,32.25979943820879;)": 1
+    }
+   }
+  ]
+ },
+ "v_process": {
+  "cn": "高危工艺",
+  "description": "涉及硝化、氯化、氟化、氨化、磺化、加氢、重氮化、氧化、过氧化、裂解、聚合等危险工艺的生产装置，称为较高危险工艺，简称高危工艺。",
+  "rows": 46,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "process_id",
+    "comment": "process主键",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "6": 9,
+     "10": 8,
+     "11": 6,
+     "7": 5,
+     "5": 4,
+     "4": 3,
+     "18": 3,
+     "9": 2,
+     "17": 2,
+     "13": 1,
+     "16": 1,
+     "14": 1,
+     "1": 1
+    }
+   },
+   {
+    "name": "process_name",
+    "comment": "高危工艺名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "氧化工艺": 9,
+     "聚合工艺": 8,
+     "加氢工艺": 6,
+     "氯化工艺": 5,
+     "重氮化工艺": 4,
+     "烷基化工艺": 3,
+     "硝化工艺": 3,
+     "偶氮化工艺": 2,
+     "磺化工艺": 2,
+     "胺基化工艺": 1,
+     "氟化工艺": 1,
+     "电解工艺（氯碱）": 1,
+     "裂解（裂化）工艺": 1
+    }
+   },
+   {
+    "name": "reaction_type_name",
+    "comment": "反应类型",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "放热反应": 43,
+     "吸热反应": 3
+    }
+   },
+   {
+    "name": "key_monitoring_unit",
+    "comment": "重点监控单元",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.304,
+    "documented": false
+   }
+  ]
+ },
+ "v_sds": {
+  "cn": "危险品企业关联表",
+  "description": "危险品关联表，包含企业关联说明等信息。",
+  "rows": 696,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sds_id",
+    "comment": "sds主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "sds_name",
+    "comment": "危险化学品名称",
+    "sql_type": "VARCHAR(100)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "cas_num",
+    "comment": "CAS 号",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.045,
+    "documented": false
+   },
+   {
+    "name": "maximum_storage",
+    "comment": "最大储量",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "actual_Storage",
+    "comment": "实际储量",
+    "sql_type": "DECIMAL(20,6)",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "key_supervision_status",
+    "comment": "是否重点监管危险化学品 0否 1是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.001,
+    "documented": false,
+    "values": {
+     "0": 554,
+     "1": 141
+    }
+   },
+   {
+    "name": "make_poison_status",
+    "comment": "是否易制毒 0否 1是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.001,
+    "documented": false,
+    "values": {
+     "0": 668,
+     "1": 27
+    }
+   },
+   {
+    "name": "hypertoxic_status",
+    "comment": "是否剧毒 0否 1是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.001,
+    "documented": false,
+    "values": {
+     "0": 681,
+     "1": 14
+    }
+   },
+   {
+    "name": "explosive_status",
+    "comment": "是否易制爆 0否 1是",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.001,
+    "documented": false,
+    "values": {
+     "0": 669,
+     "1": 26
+    }
+   },
+   {
+    "name": "maximum_storage_unit",
+    "comment": "最大储量单位",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "t": 622,
+     "m³": 41,
+     "m³/a": 33
+    }
+   }
+  ]
+ },
+ "v_work": {
+  "cn": "特殊作业综合表",
+  "description": "八大特殊作业的相关信息的综合描述。",
+  "rows": 79576,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "id",
+    "comment": "主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "type",
+    "comment": "作业类型，其中编码对应的作业类型如下： 1：动火作业 2：受限空间作业 3：盲板抽堵作业 4：高处作业 5：吊装作业 6：临时用电作业 7：动土作业 8：断路作业",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": true,
+    "values": {
+     "4": 24964,
+     "1": 24823,
+     "6": 18802,
+     "3": 4208,
+     "2": 3012,
+     "5": 2557,
+     "8": 812,
+     "7": 398
+    }
+   },
+   {
+    "name": "zyid",
+    "comment": "作业 ID",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1内部 2第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "2": 60579,
+     "1": 18997
+    }
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1作业前 2作业中 3作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "3": 76319,
+     "1": 1682,
+     "2": 1575
+    }
+   },
+   {
+    "name": "update_time",
+    "comment": "最后修改时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.017,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.032,
+    "documented": true
+   },
+   {
+    "name": "spot_status",
+    "comment": "抽查状态 1已抽查 0未抽查",
+    "sql_type": "TINYINT",
+    "null_ratio": 1.0,
+    "documented": false,
+    "values": {
+     "1": 6
+    }
+   },
+   {
+    "name": "zyjb",
+    "comment": "作业级别，其中编码对应的作业级别如下： 动火作业： 1：特级 2：一级 3：二级 吊装作业/高处作业： 1：一级作业 2：二级作业 3：三级作业 4：四级作业",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.342,
+    "documented": true,
+    "values": {
+     "2": 23918,
+     "1": 14377,
+     "3": 12966,
+     "4": 1083
+    }
+   }
+  ]
+ },
+ "v_work_warning": {
+  "cn": "特殊作业超期报警表",
+  "description": "八大特殊作业在作业过程中超时等违规行为。",
+  "rows": 37655,
+  "primary_key": null,
+  "columns": [
+   {
+    "name": "work_id",
+    "comment": "作业主键",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "work_type",
+    "comment": "作业类型 1动火 2受限空间 3盲板抽堵 4高处 5吊装 6临时用电 7动土 8断路",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "1": 13215,
+     "4": 12072,
+     "6": 8967,
+     "3": 1383,
+     "2": 857,
+     "5": 779,
+     "8": 211,
+     "7": 171
+    }
+   },
+   {
+    "name": "org_code",
+    "comment": "企业编码",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "zyzbh",
+    "comment": "作业证编号",
+    "sql_type": "VARCHAR(64)",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "zynr",
+    "comment": "作业内容",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "zydwlx",
+    "comment": "作业单位类型 1内部 2第三方/承包商",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "2": 26013,
+     "1": 11642
+    }
+   },
+   {
+    "name": "start_time",
+    "comment": "作业计划开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "end_time",
+    "comment": "作业计划结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": true
+   },
+   {
+    "name": "dqzt",
+    "comment": "当前状态 1作业前 2作业中 3作业后",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "3": 36471,
+     "2": 1165,
+     "1": 19
+    }
+   },
+   {
+    "name": "zysskssj",
+    "comment": "作业实施开始时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.001,
+    "documented": true
+   },
+   {
+    "name": "zyssjssj",
+    "comment": "作业实施结束时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.024,
+    "documented": true
+   },
+   {
+    "name": "warning_id",
+    "comment": "报警 ID",
+    "sql_type": "BIGINT",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "content",
+    "comment": "报警内容",
+    "sql_type": "VARCHAR(32)",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "实施时间超出计划时间": 34066,
+     "一级动火作业超过8小时": 1798,
+     "高处作业超过7天": 702,
+     "临时用电超过15天": 442,
+     "二级动火作业超过72小时": 390,
+     "特级动火作业超过8小时": 184,
+     "受限空间作业超过24小时": 73
+    }
+   },
+   {
+    "name": "duration",
+    "comment": "超期时长（分钟）",
+    "sql_type": "INT",
+    "null_ratio": 0.0,
+    "documented": false
+   },
+   {
+    "name": "handle_status",
+    "comment": "处置状态 0未处置 1已处置",
+    "sql_type": "TINYINT",
+    "null_ratio": 0.0,
+    "documented": false,
+    "values": {
+     "0": 37180,
+     "1": 475
+    }
+   },
+   {
+    "name": "reason",
+    "comment": "处置说明",
+    "sql_type": "VARCHAR(128)",
+    "null_ratio": 0.987,
+    "documented": false
+   },
+   {
+    "name": "handle_user",
+    "comment": "处置人",
+    "sql_type": "VARCHAR(16)",
+    "null_ratio": 0.987,
+    "documented": false,
+    "values": {
+     "321010161": 357,
+     "虹石新材料": 74,
+     "富民氧气站": 29,
+     "黄勇": 7,
+     "扬州石化": 4,
+     "陈智伟": 1,
+     "扬州石化陈智伟": 1,
+     "周利军": 1,
+     "马健翔": 1
+    }
+   },
+   {
+    "name": "handle_time",
+    "comment": "处置时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.987,
+    "documented": false
+   },
+   {
+    "name": "warning_time",
+    "comment": "报警时间",
+    "sql_type": "DATETIME",
+    "null_ratio": 0.0,
+    "documented": false
+   }
+  ]
+ }
+}

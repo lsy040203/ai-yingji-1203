@@ -1,0 +1,513 @@
+# 业务指标目录（Business Metrics Skill 运行时加载）
+#
+# 模型只能从 metrics 中选择指标并填写 slots；SQL 只由这里的模板生成。
+#
+# 指标字段：
+#   kind        aggregate（统计，可分组）| list（明细）
+#   from        FROM 子句（含 JOIN），表别名在 filters/dimensions 中使用
+#   where       固定条件（删除标记等），始终生效
+#   measure     aggregate 的度量表达式
+#   time_column 时间槽位 time_range 作用的列，区间为 [start, end)
+#   filters     槽位 -> 列表达式。字符串为等值/IN；{expr, op: like} 为模糊匹配；
+#               {expr, op: bool} 为 0/1；{true: 条件, false: 条件} 为自定义布尔条件
+#   dimensions  可分组维度 -> {expr, codes?}；codes 指向 codes.yaml，用于把码值翻译成中文
+#   select      list 的输出列 -> {expr, codes?}
+#   order_by    list 的排序
+version: metrics-3.0
+
+# 数据为平台导出快照。"上个月""今年"等相对时间以该日期为基准（可用环境变量 DATA_AS_OF 覆盖）。
+# 这个值由 scripts/import_business_tables.py 按导入数据里"有支撑的最新日期"自动回写，
+# 不要再手改；生效值 = DATA_AS_OF 环境变量 > 这里的值（app/skills/metrics/catalog.py 与 skill.py 同口径）。
+# 数据说明：原始导出截至 2025-08-12（隐患截至 2025-09-05）；4 张带时间列的表用
+# scripts/synthesize_recent_data.py 补充了合成数据至 2026-10-08（清单见 data/synthetic/manifest.json），
+# data_as_of 由导入脚本回写，.env 的 DATA_AS_OF 与之一致。
+data_as_of: "2026-10-08"
+default_limit: 20
+max_limit: 200
+
+# 租户数据范围。API Key 上配置的行政区划会自动追加到模板 WHERE 上，
+# 请求体里的 tenant_id / 范围一律不生效。口径要看别的字段时只改这里。
+data_scope:
+  column: e.addr_county    # 15 个指标的 FROM 都带企业表别名 e，所以这个列处处可用
+  codes: county            # 码表：用于把范围值翻译成中文
+  desc: 按企业所在行政区划限制可见数据
+
+# 敏感列防护。作业表里存了从业人员“姓名:身份证号”（zyryxx，多人英文逗号隔开）
+# 和监护人证件编号（jhrzjbh）；现有 15 个指标都不输出它们，但新增指标（允许只改本文件）
+# 时一个手误就会把个人信息发到答案、Trace 和接口里。
+# 这里按“列名或列名片段”声明，两处都拦：
+#   1) scripts/check_references.py 静态自检（指标、槽位、select/dimensions/from/where 全扫）
+#   2) app/skills/metrics/builder.py 生成 SQL 前抛 ForbiddenColumnError，SQL 不生成、不发库
+# 只匹配列标识符文本，不匹配中文输出标签；命中即报错，不要靠改这里放行。
+forbidden_columns:
+  - zyryxx      # v_work 等作业表的作业人员：姓名 + 身份证号
+  - jhrzjbh     # 监护人证件编号
+  - sfzh        # 身份证号的其它常见列名
+  - zjhm        # 证件号码的其它常见列名
+
+slots:
+  time_range:        {type: date_range, desc: 时间范围，如“2024年”“上个月”“近30天”}
+  county:            {type: code, codes: county, desc: 行政区划（县/市/区）}
+  enterprise:        {type: enterprise, desc: 企业名称或简称，解析为 org_code}
+  nature:            {type: code, codes: enterprise_nature, desc: 企业性质}
+  in_park:           {type: bool, desc: 是否在化工园区内}
+  work_type:         {type: code, codes: work_type, desc: 特殊作业类型}
+  work_status:       {type: code, codes: work_status, desc: 作业当前状态}
+  work_level:        {type: code, codes: work_level, desc: 作业级别（含义依赖作业类型）}
+  contractor:        {type: code, codes: contractor, desc: 作业单位类型（内部/承包商）}
+  warning_handled:   {type: code, codes: warning_handled, desc: 超期报警是否已处置}
+  warning_content:   {type: text, desc: 报警内容关键词，如“超过8小时”}
+  trouble_level:     {type: code, codes: trouble_level, desc: 隐患等级}
+  trouble_type:      {type: code, codes: trouble_type, desc: 隐患类型}
+  trouble_source:    {type: code, codes: trouble_source, desc: 隐患来源}
+  trouble_closed:    {type: bool, desc: 隐患是否已整改闭环（口径待业务确认）}
+  chemical_name:     {type: text, desc: 危险化学品名称关键词}
+  key_supervision:   {type: bool, desc: 是否重点监管危险化学品}
+  hypertoxic:        {type: bool, desc: 是否剧毒}
+  explosive:         {type: bool, desc: 是否易制爆}
+  make_poison:       {type: bool, desc: 是否易制毒}
+  process_name:      {type: text, desc: 高危工艺名称关键词，如“氯化”“加氢”}
+  running_status:    {type: code, codes: running_status, desc: 设施运行状态}
+  fire_hazard:       {type: code, codes: fire_hazard, desc: 火灾危险性类别}
+  warehouse_use:     {type: code, codes: warehouse_use, desc: 仓库使用类型}
+  key_device:        {type: bool, desc: 是否关键装置}
+  promise_risk_grade: {type: code, codes: promise_risk_grade, desc: 承诺填报的风险级别}
+  has_major_hazard:  {type: bool, desc: 承诺中是否填报有重大隐患}
+
+metrics:
+
+  # ---------------------------------------------------------------- 企业
+  - name: enterprise_count
+    title: 企业数量
+    domain: 企业
+    definition: 企业基本信息表中未删除的企业数量
+    kind: aggregate
+    from: base_t_enterprise_draft e
+    where: e.delete_status = 0
+    measure: COUNT(*)
+    filters:
+      county: e.addr_county
+      nature: e.enterprise_nature_code
+      in_park: {expr: e.in_park_status, op: bool}
+    dimensions:
+      county: {expr: e.addr_county, codes: county}
+      nature: {expr: e.enterprise_nature_code, codes: enterprise_nature}
+      in_park: {expr: e.in_park_status, codes: yes_no}
+    examples: [全市有多少家企业, 各区县企业数量, 化工园区内有多少家危化品经营企业]
+
+  - name: enterprise_list
+    title: 企业名单
+    domain: 企业
+    definition: 未删除企业的基本信息明细
+    kind: list
+    from: base_t_enterprise_draft e
+    where: e.delete_status = 0
+    filters:
+      county: e.addr_county
+      nature: e.enterprise_nature_code
+      in_park: {expr: e.in_park_status, op: bool}
+      enterprise: e.org_code
+    select:
+      企业编码: {expr: e.org_code}
+      企业名称: {expr: e.enterprise_name}
+      企业简称: {expr: e.short_name}
+      行政区划: {expr: e.addr_county, codes: county}
+      企业性质: {expr: e.enterprise_nature_code, codes: enterprise_nature}
+      职工人数: {expr: e.employee_num}
+      是否在园区: {expr: e.in_park_status, codes: yes_no}
+      地址: {expr: e.addr}
+    order_by: e.org_code
+    examples: [列出高邮市的危化品生产企业, 查一下君睿气体的基本信息]
+
+  # ---------------------------------------------------------------- 特殊作业
+  - name: special_work_count
+    title: 特殊作业数量
+    domain: 特殊作业
+    definition: 特殊作业综合表中的作业数量，时间按作业计划开始时间
+    kind: aggregate
+    from: v_work w LEFT JOIN base_t_enterprise_draft e ON e.org_code = w.org_code
+    where: "1 = 1"
+    measure: COUNT(*)
+    time_column: w.start_time
+    filters:
+      work_type: w.type
+      work_status: w.dqzt
+      work_level: w.zyjb
+      contractor: w.zydwlx
+      enterprise: w.org_code
+      county: e.addr_county
+    dimensions:
+      work_type: {expr: w.type, codes: work_type}
+      work_status: {expr: w.dqzt, codes: work_status}
+      work_level: {expr: w.zyjb, codes: work_level}
+      contractor: {expr: w.zydwlx, codes: contractor}
+      county: {expr: e.addr_county, codes: county}
+      enterprise: {expr: "COALESCE(e.short_name, e.enterprise_name, w.org_code)"}
+      month: {expr: "DATE_FORMAT(w.start_time, '%Y-%m')"}
+    examples: [2024年动火作业有多少次, 按作业类型统计上个月的特殊作业数量, 现在正在进行的高处作业有多少, 承包商作业占多少]
+
+  - name: special_work_list
+    title: 特殊作业明细
+    domain: 特殊作业
+    definition: 特殊作业综合表明细，按计划开始时间倒序
+    kind: list
+    from: v_work w LEFT JOIN base_t_enterprise_draft e ON e.org_code = w.org_code
+    where: "1 = 1"
+    time_column: w.start_time
+    filters:
+      work_type: w.type
+      work_status: w.dqzt
+      work_level: w.zyjb
+      contractor: w.zydwlx
+      enterprise: w.org_code
+      county: e.addr_county
+    select:
+      作业证编号: {expr: w.zyzbh}
+      作业类型: {expr: w.type, codes: work_type}
+      企业: {expr: "COALESCE(e.short_name, e.enterprise_name, w.org_code)"}
+      作业内容: {expr: w.zynr}
+      作业级别: {expr: w.zyjb, codes: work_level}
+      当前状态: {expr: w.dqzt, codes: work_status}
+      计划开始: {expr: w.start_time}
+      计划结束: {expr: w.end_time}
+      作业单位类型: {expr: w.zydwlx, codes: contractor}
+    order_by: w.start_time DESC
+    examples: [列出最近10条特级动火作业, 君睿气体正在进行的作业有哪些]
+
+  # ---------------------------------------------------------------- 超期报警
+  - name: work_warning_count
+    title: 特殊作业超期报警数量
+    domain: 超期报警
+    definition: 特殊作业超期报警表中的报警数量，时间按报警时间
+    kind: aggregate
+    from: v_work_warning ww LEFT JOIN base_t_enterprise_draft e ON e.org_code = ww.org_code
+    where: "1 = 1"
+    measure: COUNT(*)
+    time_column: ww.warning_time
+    filters:
+      work_type: ww.work_type
+      warning_handled: ww.handle_status
+      warning_content: {expr: ww.content, op: like}
+      contractor: ww.zydwlx
+      enterprise: ww.org_code
+      county: e.addr_county
+    dimensions:
+      work_type: {expr: ww.work_type, codes: work_type}
+      warning_content: {expr: ww.content}
+      warning_handled: {expr: ww.handle_status, codes: warning_handled}
+      county: {expr: e.addr_county, codes: county}
+      enterprise: {expr: "COALESCE(e.short_name, e.enterprise_name, ww.org_code)"}
+      month: {expr: "DATE_FORMAT(ww.warning_time, '%Y-%m')"}
+    examples: [今年有多少条超期报警, 哪些企业超期报警最多, 未处置的动火作业超期报警有多少]
+
+  - name: work_warning_list
+    title: 特殊作业超期报警明细
+    domain: 超期报警
+    definition: 超期报警明细，按报警时间倒序
+    kind: list
+    from: v_work_warning ww LEFT JOIN base_t_enterprise_draft e ON e.org_code = ww.org_code
+    where: "1 = 1"
+    time_column: ww.warning_time
+    filters:
+      work_type: ww.work_type
+      warning_handled: ww.handle_status
+      warning_content: {expr: ww.content, op: like}
+      enterprise: ww.org_code
+      county: e.addr_county
+    select:
+      报警时间: {expr: ww.warning_time}
+      企业: {expr: "COALESCE(e.short_name, e.enterprise_name, ww.org_code)"}
+      作业类型: {expr: ww.work_type, codes: work_type}
+      作业证编号: {expr: ww.zyzbh}
+      作业内容: {expr: ww.zynr}
+      报警内容: {expr: ww.content}
+      超期时长分钟: {expr: ww.duration}
+      处置状态: {expr: ww.handle_status, codes: warning_handled}
+    order_by: ww.warning_time DESC
+    examples: [列出最近10条特殊作业超期报警]
+
+  # ---------------------------------------------------------------- 隐患治理
+  - name: trouble_count
+    title: 隐患数量
+    domain: 隐患治理
+    definition: 企业隐患治理表中未删除的隐患数量，时间按发现日期
+    kind: aggregate
+    from: sys_trouble t LEFT JOIN base_t_enterprise_draft e ON e.org_code = t.org_code
+    where: t.delete_status = 0
+    measure: COUNT(*)
+    time_column: t.discover_date
+    filters:
+      trouble_level: t.trouble_level
+      trouble_type: t.trouble_type
+      trouble_source: t.trouble_source
+      trouble_closed: {"true": "t.dispose_status = 5", "false": "t.dispose_status <> 5"}
+      enterprise: t.org_code
+      county: e.addr_county
+    dimensions:
+      trouble_level: {expr: t.trouble_level, codes: trouble_level}
+      trouble_type: {expr: t.trouble_type, codes: trouble_type}
+      trouble_source: {expr: t.trouble_source, codes: trouble_source}
+      dispose_status: {expr: t.dispose_status, codes: dispose_status}
+      county: {expr: e.addr_county, codes: county}
+      enterprise: {expr: "COALESCE(e.short_name, e.enterprise_name, t.org_code)"}
+      month: {expr: "DATE_FORMAT(t.discover_date, '%Y-%m')"}
+    examples: [今年发现了多少重大隐患, 按隐患类型统计未整改的隐患, 哪些企业重大隐患最多]
+
+  - name: trouble_list
+    title: 隐患明细
+    domain: 隐患治理
+    definition: 未删除隐患明细，按发现日期倒序
+    kind: list
+    from: sys_trouble t LEFT JOIN base_t_enterprise_draft e ON e.org_code = t.org_code
+    where: t.delete_status = 0
+    time_column: t.discover_date
+    filters:
+      trouble_level: t.trouble_level
+      trouble_type: t.trouble_type
+      trouble_source: t.trouble_source
+      trouble_closed: {"true": "t.dispose_status = 5", "false": "t.dispose_status <> 5"}
+      enterprise: t.org_code
+      county: e.addr_county
+    select:
+      发现日期: {expr: t.discover_date}
+      企业: {expr: "COALESCE(e.short_name, e.enterprise_name, t.org_code)"}
+      隐患名称: {expr: t.name}
+      隐患等级: {expr: t.trouble_level, codes: trouble_level}
+      隐患类型: {expr: t.trouble_type, codes: trouble_type}
+      隐患描述: {expr: t.description}
+      整改建议: {expr: t.suggest}
+      整改状态: {expr: t.dispose_status, codes: dispose_status}
+    order_by: t.discover_date DESC
+    examples: [列出所有重大隐患, 君睿气体有哪些未整改的隐患]
+
+  # ---------------------------------------------------------------- 危险化学品
+  - name: chemical_enterprise_count
+    title: 涉及危险化学品的企业数量
+    domain: 危险化学品
+    definition: 危险品企业关联表中涉及指定危险化学品的企业数（按企业去重）
+    kind: aggregate
+    from: v_sds s LEFT JOIN base_t_enterprise_draft e ON e.org_code = s.org_code
+    where: "1 = 1"
+    measure: COUNT(DISTINCT s.org_code)
+    filters:
+      chemical_name: {expr: s.sds_name, op: like}
+      key_supervision: {expr: s.key_supervision_status, op: bool}
+      hypertoxic: {expr: s.hypertoxic_status, op: bool}
+      explosive: {expr: s.explosive_status, op: bool}
+      make_poison: {expr: s.make_poison_status, op: bool}
+      county: e.addr_county
+    dimensions:
+      county: {expr: e.addr_county, codes: county}
+      chemical: {expr: s.sds_name}
+    examples: [涉及重点监管危险化学品的企业有多少家, 有多少企业储存剧毒化学品, 涉及液氨的企业有几家]
+
+  - name: chemical_list
+    title: 企业危险化学品明细
+    domain: 危险化学品
+    definition: 企业涉及的危险化学品及储量
+    kind: list
+    from: v_sds s LEFT JOIN base_t_enterprise_draft e ON e.org_code = s.org_code
+    where: "1 = 1"
+    filters:
+      chemical_name: {expr: s.sds_name, op: like}
+      key_supervision: {expr: s.key_supervision_status, op: bool}
+      hypertoxic: {expr: s.hypertoxic_status, op: bool}
+      explosive: {expr: s.explosive_status, op: bool}
+      make_poison: {expr: s.make_poison_status, op: bool}
+      enterprise: s.org_code
+      county: e.addr_county
+    select:
+      企业: {expr: "COALESCE(e.short_name, e.enterprise_name, s.org_code)"}
+      危险化学品: {expr: s.sds_name}
+      CAS号: {expr: s.cas_num}
+      最大储量: {expr: s.maximum_storage}
+      实际储量: {expr: s.actual_Storage}
+      单位: {expr: s.maximum_storage_unit}
+      重点监管: {expr: s.key_supervision_status, codes: yes_no}
+      剧毒: {expr: s.hypertoxic_status, codes: yes_no}
+      易制爆: {expr: s.explosive_status, codes: yes_no}
+    order_by: s.maximum_storage DESC
+    examples: [哪些企业储存剧毒化学品, 君睿气体有哪些危险化学品]
+
+  # ---------------------------------------------------------------- 高危工艺
+  - name: process_enterprise_count
+    title: 涉及高危工艺的企业数量
+    domain: 高危工艺
+    definition: 高危工艺企业关联表中涉及重点监管危险化工工艺的企业数（按企业去重）
+    kind: aggregate
+    from: v_process p LEFT JOIN base_t_enterprise_draft e ON e.org_code = p.org_code
+    where: "1 = 1"
+    measure: COUNT(DISTINCT p.org_code)
+    filters:
+      process_name: {expr: p.process_name, op: like}
+      county: e.addr_county
+    dimensions:
+      process: {expr: p.process_name}
+      reaction_type: {expr: p.reaction_type_name}
+      county: {expr: e.addr_county, codes: county}
+    examples: [涉及高危工艺的企业有多少家, 按工艺类型统计高危工艺企业, 有几家企业涉及氯化工艺]
+
+  - name: process_list
+    title: 企业高危工艺明细
+    domain: 高危工艺
+    definition: 企业涉及的高危工艺及重点监控单元
+    kind: list
+    from: v_process p LEFT JOIN base_t_enterprise_draft e ON e.org_code = p.org_code
+    where: "1 = 1"
+    filters:
+      process_name: {expr: p.process_name, op: like}
+      enterprise: p.org_code
+      county: e.addr_county
+    select:
+      企业: {expr: "COALESCE(e.short_name, e.enterprise_name, p.org_code)"}
+      高危工艺: {expr: p.process_name}
+      反应类型: {expr: p.reaction_type_name}
+      重点监控单元: {expr: p.key_monitoring_unit}
+    order_by: p.process_name
+    examples: [哪些企业涉及加氢工艺]
+
+  # ---------------------------------------------------------------- 设施
+  - name: device_count
+    title: 生产装置数量
+    domain: 设施
+    definition: 生产装置表中未删除的装置数量
+    kind: aggregate
+    from: base_device_draft d LEFT JOIN base_t_enterprise_draft e ON e.org_code = d.org_code
+    where: d.delete_status = 0
+    measure: COUNT(*)
+    filters:
+      running_status: d.running_status
+      fire_hazard: d.fire_hazard_code
+      key_device: {expr: d.key_status, op: bool}
+      enterprise: d.org_code
+      county: e.addr_county
+    dimensions:
+      running_status: {expr: d.running_status, codes: running_status}
+      fire_hazard: {expr: d.fire_hazard_code, codes: fire_hazard}
+      key_device: {expr: d.key_status, codes: yes_no}
+      county: {expr: e.addr_county, codes: county}
+      enterprise: {expr: "COALESCE(e.short_name, e.enterprise_name, d.org_code)"}
+    examples: [全市有多少套生产装置, 按火灾危险性统计生产装置, 关键装置有多少套]
+
+  - name: warehouse_count
+    title: 仓库数量
+    domain: 设施
+    definition: 仓库基本信息表中未删除的仓库数量
+    kind: aggregate
+    from: base_t_warehouse_draft wh LEFT JOIN base_t_enterprise_draft e ON e.org_code = wh.org_code
+    where: wh.delete_status = 0
+    measure: COUNT(*)
+    filters:
+      running_status: wh.running_status
+      fire_hazard: wh.fire_hazard_code
+      warehouse_use: wh.use_type_code
+      enterprise: wh.org_code
+      county: e.addr_county
+    dimensions:
+      running_status: {expr: wh.running_status, codes: running_status}
+      fire_hazard: {expr: wh.fire_hazard_code, codes: fire_hazard}
+      warehouse_use: {expr: wh.use_type_code, codes: warehouse_use}
+      county: {expr: e.addr_county, codes: county}
+      enterprise: {expr: "COALESCE(e.short_name, e.enterprise_name, wh.org_code)"}
+    examples: [甲类仓库有多少个, 按使用类型统计仓库数量, 剧毒品仓库有几个]
+
+  # ---------------------------------------------------------------- 安全承诺
+  - name: promise_count
+    title: 安全承诺记录数
+    domain: 安全承诺
+    definition: 企业每日安全生产责任承诺记录数（未删除），时间按承诺日期
+    kind: aggregate
+    from: enterprise_promise pr LEFT JOIN base_t_enterprise_draft e ON e.org_code = pr.org_code
+    where: pr.delete_status = 0
+    measure: COUNT(*)
+    time_column: pr.create_date
+    filters:
+      promise_risk_grade: pr.risk_grade
+      has_major_hazard: {expr: pr.has_hazards, op: bool}
+      enterprise: pr.org_code
+      county: e.addr_county
+    dimensions:
+      promise_risk_grade: {expr: pr.risk_grade, codes: promise_risk_grade}
+      promise_status: {expr: pr.status, codes: promise_status}
+      has_major_hazard: {expr: pr.has_hazards, codes: yes_no}
+      county: {expr: e.addr_county, codes: county}
+      enterprise: {expr: "COALESCE(e.short_name, e.enterprise_name, pr.org_code)"}
+      month: {expr: "DATE_FORMAT(pr.create_date, '%Y-%m')"}
+    examples: [上个月有多少条安全承诺, 按风险级别统计今年的安全承诺, 承诺中填报有重大隐患的有多少次]
+
+# ---------------------------------------------------------------- 规则填参提示
+# 模型不可用或输出不合法时，规则按以下提示选择指标和槽位。
+rule_hints:
+  # 这些问题里的业务对象没有注册指标，不能静默退化成“全部企业/全部记录”的答案，
+  # 要明确告知并请用户换问法。
+  unsupported_metric_terms: [重大危险源, 重大危险源企业]
+  # 有确定码值含义的说法：在 references 里声明一次，模型路径与规则路径共用。
+  # “危化企业”出处：《数据库危化数据表结构》把 enterprise_nature_code 分成
+  # 100711 危化品生产 / 100712 经营 / 100713 使用 / 100714 存储 与 100715 化工类 / 100716 医药类 两组，
+  # 所以“危化企业”= 前四类（当前 114 家），化工类 38 + 医药类 9 不算在内。
+  # 待业务确认：若业务把化工类/医药类也算“危化企业”，改这一处即可。
+  term_filters:
+    - terms: [危化企业, 危化品企业, 危险化学品企业]
+      filters: {nature: ["100711", "100712", "100713", "100714"]}
+      # 实测模型路径会把“危化企业”窄化成 100711（危化品生产，36 家），规则路径不窄化，
+      # 两条路径答案不一致；这句话是定义性的，所以覆盖模型的取值。
+      # 例外：问题里另写了明确性质（“危化企业里的生产企业”）时尊重它——见 _apply_term_filters 的 scan 守卫。
+      override: true
+      note: 危化企业 = 危化品生产/经营/使用/存储（不含化工类、医药类）
+  domain_overrides:   # 命中即锁定业务域，优先于下面 domains 的顺序匹配
+    # “危化品生产企业/危化品经营企业”里的“危化品”是在说企业性质，指标仍然是企业数量
+    # （nature 槽位由码表扫描另填），不能因为出现“危化品”就落到危险化学品台账指标上。
+    - {domain: 企业, keywords: [危化品生产企业, 危化品经营企业, 危化品使用企业, 危化品储存企业, 危化品存储企业, 化工类企业, 医药类企业, 危化品企业, 危化企业]}
+    # “仓库/库房/装置”说的是设施，即使前面带了“剧毒/危化品”这样的限定词。
+    - {domain: 设施, keywords: [仓库, 库房, 装置]}
+  domains:            # 按顺序匹配，越具体越靠前
+    - {domain: 超期报警, keywords: [超期, 报警, 超时]}
+    - {domain: 隐患治理, keywords: [隐患]}
+    - {domain: 危险化学品, keywords: [危险化学品, 危化品, 化学品, 剧毒, 易制爆, 易制毒, 液氨, 液氯]}
+    - {domain: 高危工艺, keywords: [高危工艺, 危险工艺, 重点监管工艺, 工艺]}
+    - {domain: 特殊作业, keywords: [作业, 动火, 高处, 吊装, 受限空间, 有限空间, 盲板, 临时用电, 动土, 断路]}
+    - {domain: 安全承诺, keywords: [承诺]}
+    - {domain: 设施, keywords: [装置, 仓库, 库房]}
+    - {domain: 企业, keywords: [企业, 公司, 单位, 家, 药业, 化工, 气体, 石化, 化纤, 新能源, 科技, 实业, 集团]}
+  metric_keywords:    # 同一业务域内多个同类指标时的区分词
+    warehouse_count: [仓库, 库房]
+    device_count: [装置]
+  list_words: [列出, 明细, 名单, 清单, 列表, 有哪些, 哪些, 详情, 基本信息, 记录, 情况]
+  aggregate_words: [多少, 几家, 几个, 几次, 几条, 几套, 数量, 统计, 分布, 占比, 排名, 排行, 最多, 最少, 总数, 合计, 按]
+  dimension_triggers: [按, 各, 每, 逐, 分布, 趋势, 排名, 排行, 最多, 最少, 哪些企业, 哪个企业, 其中]
+  dimension_words:    # 自然语言 -> 候选维度（取指标支持的第一个）
+    区县: [county]
+    地区: [county]
+    行政区: [county]
+    各区: [county]
+    作业类型: [work_type]
+    隐患类型: [trouble_type]
+    类型: [work_type, trouble_type, warehouse_use]
+    隐患等级: [trouble_level]
+    等级: [trouble_level, promise_risk_grade, work_level]
+    级别: [work_level, promise_risk_grade, trouble_level]
+    状态: [work_status, dispose_status, running_status, warning_handled]
+    来源: [trouble_source]
+    每月: [month]
+    月份: [month]
+    逐月: [month]
+    趋势: [month]
+    企业: [enterprise]
+    工艺: [process]
+    化学品: [chemical]
+    火灾危险性: [fire_hazard]
+    报警内容: [warning_content]
+    使用类型: [warehouse_use]
+    用途: [warehouse_use]
+    性质: [nature]
+    园区: [in_park]
+    反应类型: [reaction_type]
+  bool_keywords:
+    in_park: {"true": [园区内, 化工园区内, 在园区], "false": [园区外, 不在园区]}
+    trouble_closed: {"true": [已整改, 已闭环, 整改完成], "false": [未整改, 未闭环, 整改中, 没有整改, 尚未整改]}
+    key_supervision: {"true": [重点监管危险化学品, 重点监管危化品, 重点监管的危险化学品]}
+    hypertoxic: {"true": [剧毒]}
+    explosive: {"true": [易制爆]}
+    make_poison: {"true": [易制毒]}
+    key_device: {"true": [关键装置]}
+    has_major_hazard: {"true": [重大隐患]}

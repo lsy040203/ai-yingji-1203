@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  5 分钟窗口告警（macOS launchd）。
+
+  `StartInterval=300` 每 5 分钟跑一次 `scripts/check_alerts.py`，窗口就是最近 300 秒，
+  所以指标不会重复计算同一个窗口（每个窗口恰好被检查一次，最坏情况下一次故障在
+  要求的 10 分钟内被发现）。想更快发现可以把 StartInterval 调到 60——窗口仍是
+  300 秒，只是同一段数据会被检查几次（告警会重复，不会漏）。
+
+  阈值用环境变量配（默认值见 scripts/check_alerts.py 的模块注释）：
+  下面写出来的是默认值，等号后面留空表示"用代码里的默认"。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yingji.alerts</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__APP_ROOT__/.venv/bin/python</string>
+        <string>__APP_ROOT__/scripts/check_alerts.py</string>
+        <string>--url</string>
+        <string>http://127.0.0.1:8000</string>
+        <string>--state-file</string>
+        <string>__LOG_DIR__/alert-state.json</string>
+        <string>--json</string>
+        <string>__LOG_DIR__/alerts-last.json</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__APP_ROOT__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+        <key>ALERT_WEBHOOK_URL</key>
+        <string>__ALERT_WEBHOOK__</string>
+        <key>HEALTH_API_KEY</key>
+        <string>__HEALTH_API_KEY__</string>
+        <!-- 阈值（默认值；留空 = 用脚本默认） -->
+        <key>ALERT_MAX_ERROR_RATE</key>
+        <string></string>
+        <key>ALERT_MAX_P95_MS</key>
+        <string></string>
+        <key>ALERT_MAX_FALLBACK_RATE</key>
+        <string></string>
+        <key>ALERT_MAX_REFUSAL_RATE</key>
+        <string></string>
+        <key>ALERT_MAX_WRITE_FAILURES</key>
+        <string></string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StartInterval</key>
+    <integer>300</integer>
+
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/alerts.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/alerts.err.log</string>
+</dict>
+</plist>

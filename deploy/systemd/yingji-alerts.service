@@ -1,0 +1,24 @@
+# 5 分钟窗口告警（Linux systemd）。
+#
+# 窗口就是最近 300 秒，节奏由 yingji-alerts.timer（同样 5 分钟）控制，所以每个窗口
+# 恰好被检查一次；要求是"告警在 10 分钟内发出"，5 分钟节奏满足。
+# 阈值用 Environment= 覆盖（默认值见 scripts/check_alerts.py）：
+#   Environment=ALERT_MAX_ERROR_RATE=0.10
+#               ALERT_MAX_P95_MS=15000
+#               ALERT_MAX_FALLBACK_RATE=0.10
+#               ALERT_MAX_REFUSAL_RATE=0.20
+[Unit]
+Description=AI 应急问答 Agent 5 分钟窗口告警
+Documentation=file://__APP_ROOT__/deploy/README.md
+After=yingji-agent.service
+
+[Service]
+Type=oneshot
+User=__RUN_USER__
+WorkingDirectory=__APP_ROOT__
+Environment=PYTHONUNBUFFERED=1
+# 需要飞书告警就填这里：
+# EnvironmentFile=-/etc/yingji/ops.env
+ExecStart=__APP_ROOT__/.venv/bin/python __APP_ROOT__/scripts/check_alerts.py --url http://127.0.0.1:8000
+# 有告警时 exit 1 是预期结果（它已经发过通知了）
+SuccessExitStatus=0 1

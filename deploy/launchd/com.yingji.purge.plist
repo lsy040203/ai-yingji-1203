@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  数据保留清理（按天执行；macOS launchd）。
+
+  每天 03:10（备份之后）跑 scripts/purge_ops_data.py（参数 days=180、yes）：
+  删掉 180 天前的 trace / 审计 / 反馈。180 天是默认值，
+  业务方定了别的天数就改下面 ProgramArguments 里的天数（同时改 systemd 的 timer 单元）。
+
+  yes 参数是必须的：脚本默认只演练不删除（见脚本注释），定时任务里显式写出来。
+  （XML 注释里不能出现连续两个连字符，所以参数只在 ProgramArguments 里出现。）
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yingji.purge</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__APP_ROOT__/.venv/bin/python</string>
+        <string>__APP_ROOT__/scripts/purge_ops_data.py</string>
+        <string>--days</string>
+        <string>180</string>
+        <string>--yes</string>
+        <string>--json</string>
+        <string>__LOG_DIR__/purge-last.json</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__APP_ROOT__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>3</integer>
+        <key>Minute</key>
+        <integer>10</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>__LOG_DIR__/purge.log</string>
+    <key>StandardErrorPath</key>
+    <string>__LOG_DIR__/purge.err.log</string>
+</dict>
+</plist>
